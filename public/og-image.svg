@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <rect width="1200" height="630" fill="#F3F2EE"/>
-  <text x="72" y="92" font-family="monospace" font-size="18" letter-spacing="3" fill="#5C5B56">SURAJ KUMAR SAH — PORTFOLIO</text>
+  <text x="72" y="92" font-family="monospace" font-size="18" letter-spacing="3" fill="#4E4D49">SURAJ KUMAR SAH / PORTFOLIO</text>
   <text x="1068" y="92" font-family="monospace" font-size="18" letter-spacing="3" fill="#E63B2E">2026</text>
   <text x="72" y="340" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="116" letter-spacing="-3" fill="#0B0B0B">I'M SURAJ</text>
   <rect x="655" y="318" width="22" height="22" fill="#E63B2E"/>
-  <text x="72" y="400" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#5C5B56">Full-Stack Software Engineer — React, Node.js, PostgreSQL.</text>
+  <text x="72" y="400" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#4E4D49">Full-Stack Software Engineer: React, Node.js, PostgreSQL.</text>
   <line x1="72" y1="530" x2="1128" y2="530" stroke="#D6D4CE" stroke-width="2"/>
-  <text x="72" y="572" font-family="monospace" font-size="18" letter-spacing="2" fill="#5C5B56">KATHMANDU, NEPAL</text>
-  <text x="920" y="572" font-family="monospace" font-size="18" letter-spacing="2" fill="#5C5B56">SURAJKUMARSAH.DEV</text>
+  <text x="72" y="572" font-family="monospace" font-size="18" letter-spacing="2" fill="#4E4D49">KATHMANDU, NEPAL</text>
+  <text x="920" y="572" font-family="monospace" font-size="18" letter-spacing="2" fill="#4E4D49">SURAJKUMARSAH.DEV</text>
 </svg>

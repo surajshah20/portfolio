@@ -16,8 +16,8 @@ const HalftonePortrait = dynamic(
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STATS = [
-  { value: 30, suffix: "+", label: "Print orders fulfilled" },
-  { value: 6, suffix: "", label: "Production projects" },
+  { value: 55, suffix: "+", label: "Print orders fulfilled" },
+  { value: 9, suffix: "", label: "Production projects" },
   { value: 102, suffix: "+", label: "Automated & QA tests" },
 ];
 
@@ -88,13 +88,15 @@ export default function About() {
               </p>
               <p className="text-ash">
                 Recently, I built{" "}
-                <span className="text-ink font-medium">BlushBook</span>—a live
+                <span className="text-ink font-medium">BlushBook</span>, a live
                 web-to-print photobook SaaS with a Konva.js canvas editor and a
-                300 DPI jsPDF print pipeline that has fulfilled 30+ physical
-                orders—and{" "}
-                <span className="text-ink font-medium">DevGuard AI</span>, an
-                autonomous code-security reviewer combining ESLint AST analysis
-                with Google Gemini to generate unified git patches.
+                300 DPI jsPDF print pipeline that has fulfilled 55+ physical
+                orders,{" "}
+                <span className="text-ink font-medium">Aasan</span> (15,000+
+                instanced 3D seats at 60 FPS in Three.js),{" "}
+                <span className="text-ink font-medium">Agency OS</span>,{" "}
+                <span className="text-ink font-medium">DevGuard AI</span>, and{" "}
+                <span className="text-ink font-medium">TenderMero</span>.
               </p>
             </div>
 

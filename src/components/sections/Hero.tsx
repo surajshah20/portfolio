@@ -56,7 +56,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Mobile / Tablet Headline (<900px) — hidden on >=900px where it sits under the hairline */}
+          {/* Mobile / Tablet Headline (<900px), hidden on >=900px where it sits under the hairline */}
           <div className="order-2 min-[600px]:order-1 min-[900px]:hidden pt-2">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -68,7 +68,7 @@ export default function Hero() {
             </motion.h1>
           </div>
 
-          {/* Halftone Portrait — Desktop: position:absolute bottom:0 centered at ~57% from left, sits on hairline */}
+          {/* Halftone Portrait: Desktop position:absolute bottom:0 centered at ~57% from left, sits on hairline */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
