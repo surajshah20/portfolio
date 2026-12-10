@@ -80,10 +80,10 @@ export default function Hero() {
               fallbackSrcs={["/images/suraj.jpg", "/profile-placeholder.png"]}
               dotSpacing={7}
               minDotRadius={0.55}
-              maxDotRadius={3.4}
+              maxDotRadius={2.9}
               gamma={0.85}
               contrast={1.18}
-              shadowLift={0.14}
+              shadowLift={0.18}
               pointerRadius={115}
               inkColor="#0B0B0B"
               alt={`Halftone portrait of ${profile.name}`}

@@ -45,10 +45,10 @@ export default function HalftonePortrait({
   fallbackSrcs = DEFAULT_FALLBACKS,
   dotSpacing = 7,
   minDotRadius = 0.55,
-  maxDotRadius = 3.4,
+  maxDotRadius = 2.9,
   gamma = 0.85,
   contrast = 1.18,
-  shadowLift = 0.14,
+  shadowLift = 0.18,
   pointerRadius = 115,
   inkColor = "#0B0B0B",
   alt = "Halftone portrait of Suraj Kumar Sah",
@@ -188,28 +188,112 @@ export default function HalftonePortrait({
 
       if (!hasTransparency) {
         console.warn(
-          `[HalftonePortrait] "${loadedSrc}" has no transparency; thresholding near-white background (luminance > 0.92).`
+          `[HalftonePortrait] "${loadedSrc}" has no transparency; generating subject mask by removing outer frame & light background.`
         );
       }
 
-      const isSubjectPixel = (r: number, g: number, b: number, a: number): boolean => {
-        if (hasTransparency) {
-          return a >= 128;
+      // Build boolean mask at natural resolution (downsampled to <= 400px for fast BFS)
+      const maskScale = Math.min(1, 360 / Math.max(natW, natH));
+      const mW = Math.max(1, Math.round(natW * maskScale));
+      const mH = Math.max(1, Math.round(natH * maskScale));
+      const mCanvas = document.createElement("canvas");
+      mCanvas.width = mW;
+      mCanvas.height = mH;
+      const mCtx = mCanvas.getContext("2d", { willReadFrequently: true });
+      if (!mCtx) return;
+      mCtx.drawImage(loadedImg, 0, 0, mW, mH);
+      const mData = mCtx.getImageData(0, 0, mW, mH).data;
+
+      // 1 = background (excluded), 0 = subject (kept)
+      const bgMask = new Uint8Array(mW * mH);
+
+      if (hasTransparency) {
+        for (let i = 0; i < mW * mH; i++) {
+          if (mData[i * 4 + 3] < 128) bgMask[i] = 1;
         }
-        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        return lum <= 0.92;
+      } else {
+        // Flood-fill from top/left/right edges to remove any baked-in outer border frame
+        // and light background (lum > 0.82) without touching the centered subject.
+        const visited = new Uint8Array(mW * mH);
+        const queue = new Int32Array(mW * mH);
+        let head = 0;
+        let tail = 0;
+        const borderMarginX = Math.max(4, Math.round(mW * 0.06));
+        const borderMarginY = Math.max(4, Math.round(mH * 0.06));
+
+        const lumAt = (idx: number) => {
+          const p = idx * 4;
+          return (0.299 * mData[p] + 0.587 * mData[p + 1] + 0.114 * mData[p + 2]) / 255;
+        };
+
+        const isOuterFrame = (x: number, y: number, lum: number) =>
+          (x < borderMarginX || x >= mW - borderMarginX || y < borderMarginY || y >= mH - borderMarginY) &&
+          lum < 0.35;
+
+        const isLightBg = (lum: number) => lum > 0.82;
+
+        const trySeed = (x: number, y: number) => {
+          const idx = y * mW + x;
+          if (visited[idx]) return;
+          const lum = lumAt(idx);
+          if (isLightBg(lum) || isOuterFrame(x, y, lum)) {
+            visited[idx] = 1;
+            bgMask[idx] = 1;
+            queue[tail++] = idx;
+          }
+        };
+
+        for (let x = 0; x < mW; x++) {
+          trySeed(x, 0);
+          trySeed(x, mH - 1);
+        }
+        for (let y = 0; y < mH; y++) {
+          trySeed(0, y);
+          trySeed(mW - 1, y);
+        }
+
+        while (head < tail) {
+          const curr = queue[head++];
+          const cx = curr % mW;
+          const cy = (curr - cx) / mW;
+          const neighbors = [
+            cx > 0 ? curr - 1 : -1,
+            cx < mW - 1 ? curr + 1 : -1,
+            cy > 0 ? curr - mW : -1,
+            cy < mH - 1 ? curr + mW : -1,
+          ];
+          for (let n = 0; n < 4; n++) {
+            const nIdx = neighbors[n];
+            if (nIdx < 0 || visited[nIdx]) continue;
+            const nx = nIdx % mW;
+            const ny = (nIdx - nx) / mW;
+            const lum = lumAt(nIdx);
+            if (isLightBg(lum) || isOuterFrame(nx, ny, lum)) {
+              visited[nIdx] = 1;
+              bgMask[nIdx] = 1;
+              queue[tail++] = nIdx;
+            }
+          }
+        }
+      }
+
+      const isSubjectNorm = (nx: number, ny: number): boolean => {
+        const mx = clamp(Math.floor(nx * mW), 0, mW - 1);
+        const my = clamp(Math.floor(ny * mH), 0, mH - 1);
+        return bgMask[my * mW + mx] === 0;
       };
 
-      // Find tight bounding box of subject pixels
+      // Find tight bounding box of subject pixels in natural coordinates
       let minX = natW;
       let minY = natH;
       let maxX = 0;
       let maxY = 0;
 
-      for (let y = 0; y < natH; y += 2) {
-        for (let x = 0; x < natW; x += 2) {
-          const idx = (y * natW + x) * 4;
-          if (isSubjectPixel(natData[idx], natData[idx + 1], natData[idx + 2], natData[idx + 3])) {
+      for (let my = 0; my < mH; my++) {
+        for (let mx = 0; mx < mW; mx++) {
+          if (bgMask[my * mW + mx] === 0) {
+            const x = Math.round((mx / mW) * natW);
+            const y = Math.round((my / mH) * natH);
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
             if (y < minY) minY = y;
@@ -276,14 +360,18 @@ export default function HalftonePortrait({
 
       for (let gy = 0, y = Math.floor(step / 2); y < height; gy++, y += step) {
         for (let gx = 0, x = Math.floor(step / 2); x < width; gx++, x += step) {
+          // Map canvas cell back to natural image normalized coordinates to check subject mask
+          if (x < offsetX || x > offsetX + drawW || y < offsetY || y > offsetY + drawH) {
+            continue;
+          }
+          const nx = (minX + ((x - offsetX) / drawW) * cropW) / natW;
+          const ny = (minY + ((y - offsetY) / drawH) * cropH) / natH;
+          if (!isSubjectNorm(nx, ny)) continue;
+
           const idx = (y * width + x) * 4;
           const r = imageData[idx];
           const g = imageData[idx + 1];
           const b = imageData[idx + 2];
-          const a = imageData[idx + 3];
-
-          // Alpha/background mask: outside subject -> draw nothing
-          if (!isSubjectPixel(r, g, b, a)) continue;
 
           const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
           cells.push({ gx, gy, x, y, lum });
