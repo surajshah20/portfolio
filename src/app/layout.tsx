@@ -49,14 +49,15 @@ export const metadata: Metadata = {
     siteName: "Suraj Kumar Sah Portfolio",
     locale: "en_US",
     type: "website",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Suraj Kumar Sah — Full-Stack Software Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Suraj Kumar Sah | Full-Stack Software Engineer",
     description:
       "Full-Stack Software Engineer with hands-on experience architecting and shipping production React, Node.js, and PostgreSQL web platforms.",
+    images: ["/og-image.svg"],
   },
-  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({
