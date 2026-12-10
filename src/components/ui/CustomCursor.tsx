@@ -1,62 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const move = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
-      const target = e.target as HTMLElement;
-      setIsPointer(!!target?.closest?.("a, button, input, textarea"));
+    const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouch || reduced) return;
+
+    setEnabled(true);
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let hovering = false;
+    let rafId = 0;
+
+    const onMove = (e: PointerEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const isInteractive = !!target?.closest(
+        'a, button, input, textarea, select, [role="button"]'
+      );
+      if (isInteractive !== hovering) {
+        hovering = isInteractive;
+        if (ringRef.current) {
+          ringRef.current.dataset.hover = isInteractive ? "true" : "false";
+        }
+      }
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const tick = () => {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
 
-    window.addEventListener("mousemove", move);
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener("mousemove", move);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 
+  if (!enabled) return null;
+
   return (
-    <>
-      {/* Outer Ring */}
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[200] hidden rounded-full border border-cyan-400/50 lg:block mix-blend-screen"
-        animate={{
-          x: pos.x - (isPointer ? 20 : 12),
-          y: pos.y - (isPointer ? 20 : 12),
-          width: isPointer ? 40 : 24,
-          height: isPointer ? 40 : 24,
-          opacity: isVisible ? (isPointer ? 0.8 : 0.3) : 0,
-          scale: isPointer ? 1.1 : 1,
-        }}
-        transition={{ type: "spring", stiffness: 400, damping: 28, mass: 0.5 }}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[120]">
+      <div
+        ref={dotRef}
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-ink will-change-transform"
+        style={{ transform: "translate3d(-100px, -100px, 0)" }}
       />
-      {/* Inner Dot */}
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[200] hidden rounded-full bg-cyan-400 lg:block mix-blend-screen shadow-[0_0_8px_rgba(92,231,255,0.8)]"
-        animate={{
-          x: pos.x - 3,
-          y: pos.y - 3,
-          width: 6,
-          height: 6,
-          opacity: isVisible ? (isPointer ? 0 : 1) : 0,
-        }}
-        transition={{ type: "spring", stiffness: 800, damping: 20 }}
+      <div
+        ref={ringRef}
+        data-hover="false"
+        className="fixed top-0 left-0 h-6 w-6 rounded-full border border-ink/40 transition-[width,height,border-color] duration-200 ease-editorial will-change-transform data-[hover=true]:h-10 data-[hover=true]:w-10 data-[hover=true]:border-accent"
+        style={{ transform: "translate3d(-100px, -100px, 0)" }}
       />
-    </>
+    </div>
   );
 }

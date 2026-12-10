@@ -1,15 +1,32 @@
+"use client";
+
+import { ArrowUp } from "lucide-react";
 import { profile } from "@/data/content";
 
 export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="border-t border-mist-100/10 bg-navy-950 px-6 py-8 sm:py-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row text-center sm:text-left">
-        <p className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-mist-400">
-          © {new Date().getFullYear()} {profile.name}. All rights reserved.
-        </p>
-        <p className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-mist-400">
-          Engineered in <span className="text-cyan-400">Nepal</span> 🇳🇵
-        </p>
+    <footer className="border-t border-stone bg-paper text-ink py-8">
+      <div className="editorial-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] tracking-[0.14em] uppercase text-ash">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="text-ink font-medium">{profile.name}</span>
+          <span>/</span>
+          <span>© 2026</span>
+          <span>/</span>
+          <span>KATHMANDU, NP</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors"
+        >
+          <span>BACK TO TOP</span>
+          <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+        </button>
       </div>
     </footer>
   );
