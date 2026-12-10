@@ -1,5 +1,27 @@
 import type { Metadata } from "next";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "@/app/globals.css";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://surajkumarsah.dev"),
@@ -43,16 +65,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        {/* Self-hosted via Bunny Fonts (no-cookie, GDPR friendly) */}
-        <link rel="preconnect" href="https://fonts.bunny.net" />
-        <link
-          href="https://fonts.bunny.net/css?family=space-grotesk:500,600,700|inter:400,500,600|jetbrains-mono:400,500,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-navy-950 text-mist-100 antialiased selection:bg-cyan-400/30 selection:text-cyan-100 min-h-screen flex flex-col">
+    <html
+      lang="en"
+      className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
+      <body className="bg-paper text-ink antialiased selection:bg-accent selection:text-paper min-h-screen flex flex-col">
         {children}
       </body>
     </html>

@@ -3,83 +3,82 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --color-paper: #f3f2ee;
+  --color-ink: #0b0b0b;
+  --color-accent: #e63b2e;
+  --color-stone: #d6d4ce;
+  --color-ash: #5c5b56;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* {
+html {
   scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  @apply bg-navy-950 text-mist-100 antialiased;
-  font-family: var(--font-body);
-  /* Removed the orange glow radial-gradient and standardized completely on cyan/blue */
-  background-image:
-    radial-gradient(80% 50% at 50% -10%, rgba(92, 231, 255, 0.08) 0%, transparent 60%),
-    radial-gradient(60% 40% at 90% 10%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), sans-serif;
 }
 
 ::selection {
-  background: rgba(92, 231, 255, 0.3);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
 
-/* Updated scrollbar to use solid dark slate/cyan instead of the orange gradient */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #05080F; }
-::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 8px;
+::-webkit-scrollbar {
+  width: 6px;
 }
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone);
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #5CE7FF;
+  background: var(--color-ink);
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #5ce7ff;
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(92, 231, 255, 0.8);
-}
+@layer utilities {
+  .editorial-container {
+    @apply mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-12;
+  }
 
-.glass-panel {
-  background: rgba(11, 19, 38, 0.45);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(234, 242, 248, 0.1);
-}
-
-.gradient-text {
-  /* Updated from cyan-to-orange to a clean cyan-to-blue architectural text gradient */
-  background: linear-gradient(120deg, #5ce7ff 10%, #3b82f6 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.summit-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(92, 231, 255, 0.4), transparent);
+  .editorial-eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
