@@ -1,33 +1,28 @@
 "use client";
 
 import { useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { X, Github, ExternalLink } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/data/content";
 
-export default function ProjectModal({
-  project,
-  onClose,
-}: {
+interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
-}) {
+}
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
     };
-
-    const originalOverflow = document.body.style.overflow;
+    window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
     return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
     };
   }, [project, onClose]);
 
@@ -35,93 +30,105 @@ export default function ProjectModal({
     <AnimatePresence>
       {project && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-project-title"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-950/80 backdrop-blur-md px-4 sm:px-6"
+          transition={{ duration: 0.25 }}
           onClick={onClose}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 p-4 sm:p-6 overflow-y-auto"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.3, type: "spring", damping: 25, stiffness: 300 }}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-mist-100/10 bg-navy-900/95 p-6 sm:p-10 shadow-2xl backdrop-blur-xl custom-scrollbar"
+            className="relative w-full max-w-3xl bg-paper text-ink border border-ink p-6 sm:p-10 max-h-[90vh] overflow-y-auto"
           >
-            {/* Dynamic Accent Top Border */}
-            <div 
-              className="absolute top-0 left-0 right-0 h-1.5 opacity-80"
-              style={{ background: `linear-gradient(90deg, ${project.accent}, transparent)` }}
-            />
+            {/* Header bar */}
+            <div className="flex items-start justify-between gap-4 pb-6 border-b border-stone">
+              <div>
+                <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.14em] uppercase text-ash mb-2">
+                  <span>{project.year}</span>
+                  <span>/</span>
+                  <span className="text-accent font-medium">{project.status}</span>
+                </div>
+                <h2
+                  id="modal-project-title"
+                  className="font-display text-4xl sm:text-5xl uppercase tracking-[-0.01em] leading-none text-ink"
+                >
+                  {project.title}
+                </h2>
+                <p className="font-mono text-xs tracking-[0.1em] uppercase text-ash mt-2">
+                  {project.tagline}
+                </p>
+              </div>
 
-            <button
-              onClick={onClose}
-              aria-label="Close case study"
-              className="absolute right-4 top-4 sm:right-6 sm:top-6 flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/50 text-mist-300 transition-all hover:bg-mist-100/10 hover:text-mist-100"
-            >
-              <X size={18} />
-            </button>
-
-            <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest" style={{ color: project.accent }}>
-              {project.status}
-            </span>
-            <h3 id="project-modal-title" className="mt-2 font-display text-3xl sm:text-4xl font-bold text-mist-100">
-              {project.title}
-            </h3>
-            <p className="mt-1 font-mono text-sm text-mist-300">{project.tagline}</p>
-
-            <p className="mt-6 text-sm sm:text-base leading-relaxed text-mist-200">
-              {project.description}
-            </p>
-
-            <div className="mt-8">
-              <h4 className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-mist-400 border-b border-mist-100/10 pb-2">
-                Key Engineering Highlights
-              </h4>
-              <ul className="mt-4 space-y-3">
-                {project.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-sm sm:text-base text-mist-200 leading-relaxed">
-                    <span 
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full shadow-sm" 
-                      style={{ background: project.accent, boxShadow: `0 0 8px ${project.accent}80` }}
-                    />
-                    {f}
-                  </li>
-                ))}
-              </ul>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close project details"
+                className="p-2 border border-stone text-ink transition-colors hover:bg-ink hover:text-paper hover:border-ink"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            <div className="mt-8">
-              <h4 className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-mist-400 border-b border-mist-100/10 pb-2">
-                Tech Stack
-              </h4>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-xl border border-mist-100/10 bg-navy-950/50 px-3 py-1.5 font-mono text-[10px] sm:text-xs font-semibold text-mist-300"
-                  >
-                    {t}
-                  </span>
-                ))}
+            {/* Body */}
+            <div className="py-6 space-y-8">
+              <div>
+                <h3 className="editorial-eyebrow mb-2">OVERVIEW</h3>
+                <p className="text-base leading-relaxed text-ink/90">
+                  {project.description}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="editorial-eyebrow mb-3">KEY ENGINEERING & OUTCOMES</h3>
+                <ul className="space-y-3">
+                  {project.features.map((feat, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-sm sm:text-base leading-relaxed text-ink/85"
+                    >
+                      <span className="font-mono text-xs text-accent mt-1 shrink-0">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="editorial-eyebrow mb-3">STACK</h3>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-[11px] tracking-[0.08em] uppercase px-2.5 py-1 border border-stone text-ink"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-4 pt-6 border-t border-mist-100/10">
+            {/* Footer links */}
+            <div className="pt-6 border-t border-stone flex flex-wrap items-center gap-4">
               {project.links.demo && (
                 <a
                   href={project.links.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl py-3 px-6 font-mono text-xs font-bold uppercase tracking-widest text-navy-950 transition-all hover:shadow-lg"
-                  style={{ background: project.accent, boxShadow: `0 0 15px ${project.accent}33` }}
+                  className="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors hover:bg-accent"
                 >
-                  <ExternalLink size={16} className="transition-transform group-hover:scale-110" /> 
-                  Live Demo
+                  <span>LIVE DEPLOYMENT</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}
               {project.links.github && (
@@ -129,10 +136,10 @@ export default function ProjectModal({
                   href={project.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border border-mist-100/20 bg-navy-950/50 py-3 px-6 font-mono text-xs font-bold uppercase tracking-widest text-mist-200 transition-all hover:border-mist-100/40 hover:bg-navy-900"
+                  className="inline-flex items-center gap-2 border border-ink text-ink font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors hover:bg-ink hover:text-paper"
                 >
-                  <Github size={16} className="transition-transform group-hover:scale-110" /> 
-                  Repository
+                  <Github className="w-4 h-4" aria-hidden="true" />
+                  <span>SOURCE CODE</span>
                 </a>
               )}
             </div>

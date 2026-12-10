@@ -1,78 +1,150 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { profile } from "@/data/content";
 
-const FloatingLaptop = dynamic(() => import("@/components/3d/FloatingLaptop"), {
-  ssr: false,
-});
+const HalftonePortrait = dynamic(
+  () => import("@/components/halftone/HalftonePortrait"),
+  {
+    ssr: false,
+    loading: () => <div className="w-full h-full bg-paper" aria-hidden="true" />,
+  }
+);
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const STATS = [
+  { value: 30, suffix: "+", label: "PRINT ORDERS FULFILLED" },
+  { value: 6, suffix: "", label: "PRODUCTION PROJECTS" },
+  { value: 102, suffix: "+", label: "AUTOMATED & QA TESTS" },
+];
+
+function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setDisplay(value);
+      return;
+    }
+
+    const duration = 900;
+    const start = performance.now();
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(eased * value));
+      if (progress < 1) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, value]);
+
+  return (
+    <span ref={ref}>
+      {display}
+      {suffix}
+    </span>
+  );
+}
 
 export default function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-6 py-24 sm:py-28 overflow-hidden">
-      <div className="grid items-center gap-10 md:gap-12 md:grid-cols-2">
-        <div className="order-2 md:order-1 flex flex-col">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="font-mono text-sm tracking-[0.2em] text-cyan-400 uppercase font-bold">
-              About
-            </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-mist-100 leading-tight">
-              Architecture first.
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Details always.</span>
-            </h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <p className="mt-6 text-mist-300 text-base sm:text-lg leading-relaxed">
-              I am a Full-Stack Software Engineer based in Kathmandu, Nepal, with a BSc (Hons) in Computer Systems Engineering. Creator of BlushBook, a live commercial web-to-print SaaS with 30+ print orders fulfilled, and DevGuard AI, an LLM-assisted security code-review agent.
-            </p>
-            <p className="mt-4 text-mist-300 text-base sm:text-lg leading-relaxed">
-              I focus on deterministic AST static analysis, complex client-side canvas state with Konva.js and Zustand, and resilient REST API design backed by PostgreSQL. Available for full-time junior software engineering roles.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3"
-          >
-            {[
-              { label: "Print Orders", value: "30+" },
-              { label: "Projects Shipped", value: "6" },
-              { label: "Core Stack", value: "React · Node · PG" },
-            ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-mist-100/10 bg-navy-900/40 backdrop-blur-sm px-4 py-4 transition hover:border-cyan-400/40">
-                <div className="font-display text-2xl font-bold text-cyan-400">{stat.value}</div>
-                <div className="mt-1 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-mist-300">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </motion.div>
+    <section id="about" className="py-24 md:py-32 border-t border-stone bg-paper text-ink">
+      <div className="editorial-container">
+        <div className="mb-12 flex items-center justify-between">
+          <span className="editorial-eyebrow">[01] — ABOUT</span>
+          <span className="editorial-eyebrow hidden sm:inline">KATHMANDU / NEPAL</span>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="order-1 h-64 sm:h-80 md:h-96 md:order-2 w-full relative -mx-4 sm:mx-0"
-        >
-          <FloatingLaptop />
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left: Editorial headline, concrete bio, and stat row */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="lg:col-span-7 space-y-8"
+          >
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.01em] leading-[0.95] text-ink">
+              SYSTEMS FIRST.
+              <br />
+              PRODUCTS <span className="text-accent">SHIPPED.</span>
+            </h2>
+
+            <div className="space-y-5 text-base sm:text-lg leading-relaxed text-ink/90 max-w-2xl">
+              <p>
+                I&apos;m {profile.name}, a full-stack software engineer in Kathmandu
+                building production web applications with React, Node.js, and
+                PostgreSQL. I care about deterministic state, fast APIs, and
+                interfaces that hold up under real user load.
+              </p>
+              <p className="text-ash">
+                Recently, I built{" "}
+                <span className="text-ink font-medium">BlushBook</span>—a live
+                web-to-print photobook SaaS with a Konva.js canvas editor and a
+                300 DPI jsPDF print pipeline that has fulfilled 30+ physical
+                orders—and{" "}
+                <span className="text-ink font-medium">DevGuard AI</span>, an
+                autonomous code-security reviewer combining ESLint AST analysis
+                with Google Gemini to generate unified git patches.
+              </p>
+            </div>
+
+            {/* Side Stat Row */}
+            <div className="pt-8 border-t border-stone grid grid-cols-3 gap-6">
+              {STATS.map((stat) => (
+                <div key={stat.label} className="space-y-1.5">
+                  <div className="font-display text-3xl sm:text-4xl lg:text-5xl text-ink leading-none">
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-ash">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: Duotone / Halftone figure treatment */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
+            className="lg:col-span-5"
+          >
+            <figure className="border border-stone bg-paper p-4">
+              <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-paper">
+                <HalftonePortrait
+                  src="/images/suraj.png"
+                  fallbackSrcs={["/images/suraj.jpg", "/profile-placeholder.png"]}
+                  dotSpacing={7}
+                  maxRadius={3.1}
+                  pointerRadius={90}
+                  inkColor="#0B0B0B"
+                  alt="Halftone detail of Suraj Kumar Sah"
+                />
+              </div>
+              <figcaption className="mt-4 pt-3 border-t border-stone flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-ash">
+                <span>FIG. 01 — ENGINEER</span>
+                <span className="text-accent">BSc (HONS) CSE</span>
+              </figcaption>
+            </figure>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

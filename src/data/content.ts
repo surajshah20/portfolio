@@ -84,7 +84,9 @@ export const skills: SkillCategory[] = [
 export type Project = {
   slug: string;
   title: string;
+  year: string;
   tagline: string;
+  outcome: string;
   description: string;
   status: "Live" | "In Progress" | "Completed";
   tech: string[];
@@ -97,7 +99,9 @@ export const projects: Project[] = [
   {
     slug: "blushbook",
     title: "BlushBook",
+    year: "2026",
     tagline: "Commercial Web-to-Print Photobook SaaS",
+    outcome: "30+ physical print orders fulfilled end-to-end across Nepal",
     description:
       "A production web-to-print SaaS enabling customers across Nepal to design, customize, and order physical photobooks, fulfilling 30+ custom print orders end-to-end.",
     status: "Live",
@@ -115,7 +119,9 @@ export const projects: Project[] = [
   {
     slug: "devguard-ai",
     title: "DevGuard AI",
+    year: "2026",
     tagline: "Autonomous Code Review & Security Analysis Agent",
+    outcome: "AST + Gemini security review generating git .patch fixes (44 tests)",
     description:
       "Full-stack security review agent combining deterministic AST static analysis with Google Gemini LLMs to detect vulnerabilities, explain root causes, and propose automated fixes.",
     status: "Live",
@@ -133,7 +139,9 @@ export const projects: Project[] = [
   {
     slug: "ledger",
     title: "Ledger Dashboard",
+    year: "2025",
     tagline: "Finance & Expense Analytics Dashboard",
+    outcome: "Zero-framework reactive store with Chart.js cash-flow analytics",
     description:
       "A responsive personal finance dashboard featuring real-time balance analytics, transaction CRUD, simulated role-based access, and centralized state management.",
     status: "Completed",
@@ -153,7 +161,9 @@ export const projects: Project[] = [
   {
     slug: "explorehimalaya",
     title: "ExploreHimalaya",
+    year: "2025",
     tagline: "Trekking Booking Platform",
+    outcome: "Multi-tier itinerary booking, REST API & PostgreSQL workflow",
     description:
       "An end-to-end trekking booking application with destination pages, interactive booking workflows, and payment integration for multi-tier packages.",
     status: "Completed",
@@ -173,7 +183,9 @@ export const projects: Project[] = [
   {
     slug: "primetrade",
     title: "PrimeTrade",
+    year: "2025",
     tagline: "Trading Platform & Dashboard",
+    outcome: "JWT + RBAC protected trading routes backed by PostgreSQL",
     description:
       "A trading platform backend and React dashboard with JWT authentication, role-based access control, and protected PostgreSQL-backed routes.",
     status: "Completed",
@@ -191,7 +203,9 @@ export const projects: Project[] = [
   {
     slug: "ai-solutions",
     title: "AI-Solutions",
+    year: "2025",
     tagline: "AI Startup Platform & CMS (Capstone)",
+    outcome: "Custom CMS & AI triage assistant verified by 58 black-box tests",
     description:
       "A full-stack capstone project featuring a custom content management system, bcrypt-secured admin dashboard, and an integrated AI virtual assistant.",
     status: "Completed",

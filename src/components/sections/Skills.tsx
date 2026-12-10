@@ -1,83 +1,115 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { skills } from "@/data/content";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const MARQUEE_ITEMS = [
+  "REACT",
+  "NEXT.JS",
+  "TYPESCRIPT",
+  "NODE.JS",
+  "EXPRESS.JS",
+  "POSTGRESQL",
+  "ZUSTAND",
+  "KONVA.JS",
+  "PLAYWRIGHT",
+  "ESLINT AST",
+  "GITHUB ACTIONS",
+  "TAILWIND CSS",
+];
+
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState(skills[0].category);
-  const current = skills.find((s) => s.category === activeCategory) || skills[0];
-
   return (
-    <section id="skills" className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-      >
-        <span className="font-mono text-sm tracking-[0.2em] text-cyan-400 uppercase font-bold">
-          Technical Arsenal
-        </span>
-        <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-mist-100 leading-tight max-w-3xl">
-          A toolkit shaped by rigorous testing and <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">shipping real things.</span>
-        </h2>
-      </motion.div>
+    <section id="skills" className="py-24 md:py-32 border-t border-stone bg-paper text-ink overflow-hidden">
+      <div className="editorial-container">
+        <div className="mb-10 flex items-center justify-between">
+          <span className="editorial-eyebrow">[02] — CAPABILITIES</span>
+          <span className="editorial-eyebrow hidden sm:inline">CORE STACK</span>
+        </div>
 
-      {/* Category Navigation - Scrollable on very small screens */}
-      <div className="mt-12 flex flex-wrap gap-3 overflow-x-auto pb-4 hide-scrollbar">
-        {skills.map((group) => (
-          <button
-            key={group.category}
-            onClick={() => setActiveCategory(group.category)}
-            className={`whitespace-nowrap rounded-full border px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-              activeCategory === group.category
-                ? "border-cyan-400 bg-cyan-400 text-navy-950 shadow-[0_0_15px_rgba(92,231,255,0.3)]"
-                : "border-mist-100/15 bg-navy-900/30 text-mist-300 hover:border-mist-100/40 hover:bg-navy-800"
-            }`}
-          >
-            {group.category}
-          </button>
-        ))}
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.01em] leading-[0.95] mb-12"
+        >
+          TECHNICAL <span className="text-accent">INDEX</span>
+        </motion.h2>
       </div>
 
-      <motion.div
-        key={activeCategory}
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="mt-8 grid gap-4 sm:grid-cols-2"
+      {/* Minimal horizontal marquee strip (affectui pattern) */}
+      <div
+        aria-hidden="true"
+        className="border-y border-stone py-4 mb-16 overflow-hidden select-none"
       >
-        {current.items.map((item, index) => (
-          <motion.div 
-            key={item.name} 
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3, delay: index * 0.05 }}
-            className="rounded-xl border border-mist-100/10 bg-navy-900/40 backdrop-blur-sm p-6"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <span className="font-display text-lg font-bold text-mist-100">{item.name}</span>
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-mist-400">
-                {item.note ?? `${item.level}%`}
+        <div className="flex w-max animate-[marquee_28s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <div key={`${item}-${idx}`} className="flex items-center">
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-ink px-6">
+                {item}
               </span>
+              <span className="w-1.5 h-1.5 bg-accent inline-block" />
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-navy-950 shadow-inner">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${item.level}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
-                className="h-full rounded-full relative"
-                style={{ background: `linear-gradient(90deg, ${current.color}88, ${current.color})` }}
-              >
-                {/* Optional subtle gleam effect on the bar */}
-                <div className="absolute top-0 right-0 bottom-0 w-10 bg-gradient-to-r from-transparent to-white/20 rounded-full" />
-              </motion.div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Typographic 5-group grid */}
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-12">
+          {skills.map((group, groupIdx) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: groupIdx * 0.06, ease: EASE }}
+              className="border-t-2 border-ink pt-4"
+            >
+              <div className="flex items-baseline justify-between mb-5">
+                <h3 className="font-display text-xl uppercase tracking-tight text-ink">
+                  {group.category}
+                </h3>
+                <span className="font-mono text-[10px] tracking-[0.14em] text-accent">
+                  0{groupIdx + 1}
+                </span>
+              </div>
+
+              <ul className="divide-y divide-stone">
+                {group.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="py-2.5 flex items-baseline justify-between gap-2"
+                  >
+                    <span className="text-sm font-medium text-ink leading-snug">
+                      {item.name}
+                    </span>
+                    {item.note && (
+                      <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-ash shrink-0">
+                        {item.note}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes marquee {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+      `}</style>
     </section>
   );
 }
