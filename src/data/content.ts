@@ -7,6 +7,8 @@ export const profile = {
   phone: "+977 9806840056",
   github: "https://github.com/surajshah20",
   linkedin: "https://linkedin.com/in/surajshahcs",
+  heroCaption:
+    "Full-stack engineer building web products and AI tools. Based in Lalitpur, Nepal. Open to work.",
   summary:
     "Creator of BlushBook (live commercial SaaS with 30+ print orders fulfilled) and DevGuard AI (autonomous code-security agent). Specializing in React, Node.js, and PostgreSQL web platforms with strong foundations in complex canvas state and static analysis.",
 };

@@ -21,11 +21,6 @@ export default function Journey() {
   return (
     <section id="journey" className="py-24 md:py-32 border-t border-stone bg-paper text-ink">
       <div className="editorial-container">
-        <div className="mb-10 flex items-center justify-between">
-          <span className="editorial-eyebrow">[04] — TIMELINE</span>
-          <span className="editorial-eyebrow hidden sm:inline">2023 — 2026</span>
-        </div>
-
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -69,13 +64,13 @@ export default function Journey() {
                 </span>
 
                 <div className="space-y-2">
-                  <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-accent block">
+                  <span className="font-body text-xs font-medium text-accent block">
                     {item.date}
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-ink">
                     {item.title}
                   </h3>
-                  <p className="font-mono text-xs tracking-[0.08em] uppercase text-ash">
+                  <p className="font-body text-sm text-ash">
                     {item.org}
                   </p>
                   <p className="text-sm sm:text-base leading-relaxed text-ink/85 pt-2 max-w-2xl">

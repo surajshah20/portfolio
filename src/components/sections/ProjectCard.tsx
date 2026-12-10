@@ -40,7 +40,7 @@ export default function ProjectCard({
             <h3 className="font-display text-3xl sm:text-4xl uppercase tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-200">
               {project.title}
             </h3>
-            <p className="font-mono text-[11px] tracking-[0.1em] uppercase text-ash mt-1">
+            <p className="font-body text-xs text-ash mt-1">
               {project.tagline}
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function ProjectCard({
             {project.tech.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="font-mono text-[10px] tracking-[0.08em] uppercase px-2 py-0.5 border border-stone text-ash"
+                className="font-body text-[11px] px-2 py-0.5 border border-stone text-ash"
               >
                 {t}
               </span>

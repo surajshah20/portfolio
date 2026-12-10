@@ -19,25 +19,16 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] lg:h-[100svh] w-full overflow-hidden bg-paper text-ink pt-16 flex flex-col justify-between"
+      className="relative min-h-[100svh] lg:h-[100svh] w-full overflow-hidden bg-paper text-ink pt-16 flex flex-col justify-end"
     >
-      {/* Top editorial metadata bar */}
-      <div className="editorial-container relative z-20 pt-4 md:pt-6 flex items-center justify-between">
-        <span className="editorial-eyebrow">[00] — INDEX / 2026</span>
-        <span className="editorial-eyebrow hidden sm:inline-flex items-center gap-2">
-          <span className="inline-block w-1.5 h-1.5 bg-accent" aria-hidden="true" />
-          AVAILABLE FOR SELECT WORK
-        </span>
-      </div>
-
       {/* Center/Bottom stage: Portrait sits on the hairline, headline overlaps bottom-left */}
-      <div className="relative flex-1 w-full editorial-container flex flex-col justify-end pb-6 md:pb-8">
+      <div className="relative flex-1 w-full editorial-container flex flex-col justify-end pb-6 md:pb-10">
         {/* Halftone Portrait Canvas — anchored to the bottom hairline */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="relative z-10 w-full max-w-[540px] lg:max-w-[600px] h-[44svh] sm:h-[52svh] lg:h-[64svh] mx-auto lg:mr-16 lg:ml-auto"
+          className="relative z-10 w-full max-w-[540px] lg:max-w-[600px] h-[48svh] sm:h-[56svh] lg:h-[68svh] mx-auto lg:mr-16 lg:ml-auto"
         >
           <HalftonePortrait
             src="/images/suraj.png"
@@ -69,18 +60,16 @@ export default function Hero() {
               </motion.h1>
             </div>
 
-            {/* Bottom-right: Small mono caption + work anchor */}
+            {/* Bottom-right: Single Inter sentence-case caption + work CTA */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2, ease: EASE }}
-              className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col justify-between lg:items-end gap-3 lg:text-right"
+              className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4 lg:text-right"
             >
-              <div className="font-mono text-[11px] leading-relaxed tracking-[0.12em] uppercase text-ash space-y-0.5">
-                <p className="text-ink font-medium">{profile.tagline}</p>
-                <p>{profile.location}</p>
-                <p className="text-accent">AVAILABLE FOR SELECT WORK</p>
-              </div>
+              <p className="font-body text-sm leading-relaxed text-ink/80 max-w-[280px]">
+                {profile.heroCaption}
+              </p>
 
               <a
                 href="#projects"

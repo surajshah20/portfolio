@@ -51,7 +51,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Header bar */}
             <div className="flex items-start justify-between gap-4 pb-6 border-b border-stone">
               <div>
-                <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.14em] uppercase text-ash mb-2">
+                <div className="flex items-center gap-3 font-body text-xs text-ash mb-2">
                   <span>{project.year}</span>
                   <span>/</span>
                   <span className="text-accent font-medium">{project.status}</span>
@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   {project.title}
                 </h2>
-                <p className="font-mono text-xs tracking-[0.1em] uppercase text-ash mt-2">
+                <p className="font-body text-sm text-ash mt-2">
                   {project.tagline}
                 </p>
               </div>
@@ -80,14 +80,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Body */}
             <div className="py-6 space-y-8">
               <div>
-                <h3 className="editorial-eyebrow mb-2">OVERVIEW</h3>
+                <h3 className="font-body text-xs font-semibold text-ash mb-2">Overview</h3>
                 <p className="text-base leading-relaxed text-ink/90">
                   {project.description}
                 </p>
               </div>
 
               <div>
-                <h3 className="editorial-eyebrow mb-3">KEY ENGINEERING & OUTCOMES</h3>
+                <h3 className="font-body text-xs font-semibold text-ash mb-3">
+                  Key engineering &amp; outcomes
+                </h3>
                 <ul className="space-y-3">
                   {project.features.map((feat, i) => (
                     <li
@@ -104,12 +106,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               <div>
-                <h3 className="editorial-eyebrow mb-3">STACK</h3>
+                <h3 className="font-body text-xs font-semibold text-ash mb-3">Stack</h3>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="font-mono text-[11px] tracking-[0.08em] uppercase px-2.5 py-1 border border-stone text-ink"
+                      className="font-body text-xs px-2.5 py-1 border border-stone text-ink"
                     >
                       {t}
                     </span>

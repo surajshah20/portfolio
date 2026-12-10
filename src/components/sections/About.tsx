@@ -16,9 +16,9 @@ const HalftonePortrait = dynamic(
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STATS = [
-  { value: 30, suffix: "+", label: "PRINT ORDERS FULFILLED" },
-  { value: 6, suffix: "", label: "PRODUCTION PROJECTS" },
-  { value: 102, suffix: "+", label: "AUTOMATED & QA TESTS" },
+  { value: 30, suffix: "+", label: "Print orders fulfilled" },
+  { value: 6, suffix: "", label: "Production projects" },
+  { value: 102, suffix: "+", label: "Automated & QA tests" },
 ];
 
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
@@ -64,11 +64,6 @@ export default function About() {
   return (
     <section id="about" className="py-24 md:py-32 border-t border-stone bg-paper text-ink">
       <div className="editorial-container">
-        <div className="mb-12 flex items-center justify-between">
-          <span className="editorial-eyebrow">[01] — ABOUT</span>
-          <span className="editorial-eyebrow hidden sm:inline">KATHMANDU / NEPAL</span>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left: Editorial headline, concrete bio, and stat row */}
           <motion.div
@@ -110,7 +105,7 @@ export default function About() {
                   <div className="font-display text-3xl sm:text-4xl lg:text-5xl text-ink leading-none">
                     <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-ash">
+                  <p className="font-body text-xs text-ash">
                     {stat.label}
                   </p>
                 </div>
@@ -126,7 +121,7 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
             className="lg:col-span-5"
           >
-            <figure className="border border-stone bg-paper p-4">
+            <div className="border border-stone bg-paper p-4">
               <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-paper">
                 <HalftonePortrait
                   src="/images/suraj.png"
@@ -138,11 +133,7 @@ export default function About() {
                   alt="Halftone detail of Suraj Kumar Sah"
                 />
               </div>
-              <figcaption className="mt-4 pt-3 border-t border-stone flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-ash">
-                <span>FIG. 01 — ENGINEER</span>
-                <span className="text-accent">BSc (HONS) CSE</span>
-              </figcaption>
-            </figure>
+            </div>
           </motion.div>
         </div>
       </div>

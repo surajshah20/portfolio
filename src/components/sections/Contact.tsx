@@ -61,11 +61,6 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 md:py-32 border-t border-stone bg-paper text-ink">
       <div className="editorial-container">
-        <div className="mb-10 flex items-center justify-between">
-          <span className="editorial-eyebrow">[05] — INQUIRIES</span>
-          <span className="editorial-eyebrow hidden sm:inline">RESPONSE &lt; 24H</span>
-        </div>
-
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,12 +81,12 @@ export default function Contact() {
               collaborations. Reach out via the form or directly through any channel below.
             </p>
 
-            <div className="border-t border-stone divide-y divide-stone font-mono text-xs uppercase tracking-[0.12em]">
+            <div className="border-t border-stone divide-y divide-stone font-body text-sm">
               <a
                 href={`mailto:${profile.email}`}
                 className="py-4 flex items-center justify-between group hover:text-accent transition-colors"
               >
-                <span className="text-ash">EMAIL</span>
+                <span className="text-ash">Email</span>
                 <span className="inline-flex items-center gap-1.5 text-ink group-hover:text-accent">
                   {profile.email}
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -104,7 +99,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className="py-4 flex items-center justify-between group hover:text-accent transition-colors"
               >
-                <span className="text-ash">GITHUB</span>
+                <span className="text-ash">GitHub</span>
                 <span className="inline-flex items-center gap-1.5 text-ink group-hover:text-accent">
                   @surajshah20
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -117,7 +112,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className="py-4 flex items-center justify-between group hover:text-accent transition-colors"
               >
-                <span className="text-ash">LINKEDIN</span>
+                <span className="text-ash">LinkedIn</span>
                 <span className="inline-flex items-center gap-1.5 text-ink group-hover:text-accent">
                   /in/surajshahcs
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -125,7 +120,7 @@ export default function Contact() {
               </a>
 
               <div className="py-4 flex items-center justify-between">
-                <span className="text-ash">LOCATION</span>
+                <span className="text-ash">Location</span>
                 <span className="text-ink">{profile.location}</span>
               </div>
             </div>
@@ -162,9 +157,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ash mb-2"
+                      className="block font-body text-xs font-medium text-ash mb-2"
                     >
-                      NAME *
+                      Name *
                     </label>
                     <input
                       id="contact-name"
@@ -184,9 +179,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ash mb-2"
+                      className="block font-body text-xs font-medium text-ash mb-2"
                     >
-                      EMAIL *
+                      Email *
                     </label>
                     <input
                       id="contact-email"
@@ -207,9 +202,9 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-company"
-                    className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ash mb-2"
+                    className="block font-body text-xs font-medium text-ash mb-2"
                   >
-                    COMPANY / ORGANIZATION (OPTIONAL)
+                    Company / Organization (optional)
                   </label>
                   <input
                     id="contact-company"
@@ -223,9 +218,9 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[11px] tracking-[0.14em] uppercase text-ash mb-2"
+                    className="block font-body text-xs font-medium text-ash mb-2"
                   >
-                    PROJECT OR ROLE DETAILS *
+                    Project or role details *
                   </label>
                   <textarea
                     id="contact-message"

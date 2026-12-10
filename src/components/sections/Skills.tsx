@@ -24,11 +24,6 @@ export default function Skills() {
   return (
     <section id="skills" className="py-24 md:py-32 border-t border-stone bg-paper text-ink overflow-hidden">
       <div className="editorial-container">
-        <div className="mb-10 flex items-center justify-between">
-          <span className="editorial-eyebrow">[02] — CAPABILITIES</span>
-          <span className="editorial-eyebrow hidden sm:inline">CORE STACK</span>
-        </div>
-
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -69,13 +64,10 @@ export default function Skills() {
               transition={{ duration: 0.5, delay: groupIdx * 0.06, ease: EASE }}
               className="border-t-2 border-ink pt-4"
             >
-              <div className="flex items-baseline justify-between mb-5">
+              <div className="mb-5">
                 <h3 className="font-display text-xl uppercase tracking-tight text-ink">
                   {group.category}
                 </h3>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-accent">
-                  0{groupIdx + 1}
-                </span>
               </div>
 
               <ul className="divide-y divide-stone">
@@ -88,7 +80,7 @@ export default function Skills() {
                       {item.name}
                     </span>
                     {item.note && (
-                      <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-ash shrink-0">
+                      <span className="font-body text-xs text-ash shrink-0">
                         {item.note}
                       </span>
                     )}

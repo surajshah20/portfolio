@@ -65,14 +65,6 @@ textarea:focus-visible {
   .editorial-container {
     @apply mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-12;
   }
-
-  .editorial-eyebrow {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-ash);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

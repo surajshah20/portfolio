@@ -29,13 +29,6 @@ export default function Projects() {
       className="py-24 md:py-32 border-t border-stone bg-paper text-ink relative"
     >
       <div className="editorial-container">
-        <div className="mb-10 flex items-center justify-between">
-          <span className="editorial-eyebrow">[03] — SELECTED WORK</span>
-          <span className="editorial-eyebrow hidden sm:inline">
-            {String(projects.length).padStart(2, "0")} CASE STUDIES
-          </span>
-        </div>
-
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,10 +40,10 @@ export default function Projects() {
         </motion.h2>
 
         {/* Editorial table header */}
-        <div className="hidden lg:grid grid-cols-12 gap-6 pb-3 border-b border-ink font-mono text-[10px] tracking-[0.16em] uppercase text-ash">
-          <div className="col-span-5">NO. / PROJECT</div>
-          <div className="col-span-4">OUTCOME</div>
-          <div className="col-span-3 text-right">STACK / YEAR</div>
+        <div className="hidden lg:grid grid-cols-12 gap-6 pb-3 border-b border-ink font-body text-xs font-medium text-ash">
+          <div className="col-span-5">Project</div>
+          <div className="col-span-4">Outcome</div>
+          <div className="col-span-3 text-right">Stack &amp; Year</div>
         </div>
 
         {/* Alternating/editorial project rows */}
