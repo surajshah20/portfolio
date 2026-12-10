@@ -10,7 +10,7 @@ const config: Config = {
         ink: "#0B0B0B",
         accent: "#E63B2E",
         stone: "#D6D4CE",
-        ash: "#5C5B56",
+        ash: "#4E4D49",
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],

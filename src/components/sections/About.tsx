@@ -132,7 +132,7 @@ export default function About() {
                   src="/images/suraj.png"
                   fallbackSrcs={["/images/suraj.jpg", "/profile-placeholder.png"]}
                   dotSpacing={7}
-                  maxRadius={3.1}
+                  maxDotRadius={3.1}
                   pointerRadius={90}
                   inkColor="#0B0B0B"
                   alt="Halftone detail of Suraj Kumar Sah"
