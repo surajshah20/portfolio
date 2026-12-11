@@ -21,15 +21,36 @@ export default function Projects() {
       className="py-24 md:py-32 border-t border-stone bg-paper text-ink relative"
     >
       <div className="editorial-container">
-        <motion.h2
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.9] mb-12"
-        >
-          BUILT &amp; <span className="text-accent">SHIPPED</span>
-        </motion.h2>
+        <div className="flex items-end justify-between gap-8 mb-12 min-h-[112px]">
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.55, ease: EASE }}
+            className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.9]"
+          >
+            BUILT &amp; <span className="text-accent">SHIPPED</span>
+          </motion.h2>
+
+          {/* Header right-side monochrome preview (never covers any row's Outcome or tags) */}
+          <AnimatePresence mode="wait">
+            {hovered && (
+              <motion.div
+                key={hovered.slug}
+                aria-hidden="true"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.18, ease: EASE }}
+                className="pointer-events-none hidden lg:flex items-center justify-center w-64 h-28 bg-ink text-paper p-5 border border-ink shrink-0"
+              >
+                <p className="font-display font-normal text-2xl uppercase tracking-tight leading-[0.95] text-center">
+                  {hovered.title}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         {/* Editorial table header: 12px mono uppercase in ink at 75% */}
         <div className="hidden lg:grid grid-cols-12 gap-6 pb-3 border-b border-ink font-mono text-xs uppercase tracking-widest text-ink/75">
@@ -67,25 +88,6 @@ export default function Projects() {
           </div>
         )}
       </div>
-
-      {/* Fixed right-side monochrome preview (never covers Outcome text or tags) */}
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            key={hovered.slug}
-            aria-hidden="true"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.2, ease: EASE }}
-            className="pointer-events-none fixed bottom-8 right-8 z-40 hidden lg:flex items-center justify-center w-64 h-40 bg-ink text-paper p-6 border border-ink"
-          >
-            <p className="font-display font-normal text-3xl uppercase tracking-tight leading-[0.95] text-center">
-              {hovered.title}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Case Study Modal */}
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
