@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://surajkumarsah.dev"),
   title: "Suraj Kumar Sah | Full-Stack Software Engineer",
   description:
-    "Portfolio of Suraj Kumar Sah, Full-Stack Software Engineer based in Kathmandu, Nepal. Creator of BlushBook, Aasan, Agency OS, DevGuard AI, and TenderMero.",
+    "Portfolio of Suraj Kumar Sah, Full-Stack Software Engineer based in Lalitpur, Nepal. Creator of BlushBook, Aasan, Agency OS, DevGuard AI, and TenderMero.",
   keywords: [
     "Suraj Kumar Sah",
     "Full-Stack Software Engineer",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "Zustand",
     "DevGuard AI",
     "BlushBook",
-    "Kathmandu Nepal Developer",
+    "Lalitpur Nepal Developer",
     "RESTful APIs",
   ],
   authors: [{ name: "Suraj Kumar Sah" }],

@@ -2,7 +2,7 @@ export const profile = {
   name: "Suraj Kumar Sah",
   role: "Architecting scalable systems. Shipping real products.",
   tagline: "FULL-STACK SOFTWARE ENGINEER",
-  location: "Kathmandu, Nepal",
+  location: "Lalitpur, Nepal",
   email: "suraj27227@gmail.com",
   phone: "+977 9806840056",
   github: "https://github.com/surajshah20",
@@ -312,7 +312,7 @@ export const timeline = [
   {
     date: "2023 - 2026",
     title: "BSc (Hons) Computer Systems Engineering",
-    org: "ISMT College, Kathmandu (Affiliated with the University of Sunderland, UK)",
+    org: "ISMT College, Lalitpur (Affiliated with the University of Sunderland, UK)",
     description:
       "Final-year results published; official degree certificate pending convocation. Strong foundation in software architecture, static analysis, distributed systems, and REST API design.",
   },

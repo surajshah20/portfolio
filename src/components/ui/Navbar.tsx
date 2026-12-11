@@ -65,14 +65,14 @@ export default function Navbar() {
         {/* Brand mark */}
         <a
           href="#home"
-          className="font-display text-xl tracking-tight text-ink flex items-baseline gap-0.5"
+          className="font-display font-normal uppercase text-2xl tracking-tight leading-[0.9] text-ink flex items-baseline gap-0.5"
         >
           SKS<span className="text-accent">.</span>
         </a>
 
         {/* Desktop links + CTA */}
         <div className="hidden md:flex items-center gap-7">
-          <ul className="flex items-center gap-6 font-mono text-[11px] tracking-[0.14em] uppercase">
+          <ul className="flex items-center gap-6 font-mono text-xs tracking-widest uppercase">
             {NAV_LINKS.map((item) => {
               const isActive = active === item.id;
               return (
@@ -101,14 +101,14 @@ export default function Navbar() {
                 className="inline-flex items-center gap-1 py-1 text-ash hover:text-ink transition-colors duration-200"
               >
                 RESUME
-                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </li>
           </ul>
 
           <a
             href="#contact"
-            className="inline-flex items-center justify-center bg-ink text-paper font-mono text-[11px] tracking-[0.14em] uppercase px-4 py-2.5 transition-colors duration-200 hover:bg-accent"
+            className="inline-flex items-center justify-center bg-ink text-paper font-mono text-xs tracking-widest uppercase px-4 py-2.5 transition-colors duration-200 hover:bg-accent"
           >
             HIRE ME
           </a>
@@ -118,7 +118,7 @@ export default function Navbar() {
         <div className="flex md:hidden items-center gap-3">
           <a
             href="#contact"
-            className="inline-flex items-center justify-center bg-ink text-paper font-mono text-[10px] tracking-[0.14em] uppercase px-3 py-2 transition-colors duration-200 hover:bg-accent"
+            className="inline-flex items-center justify-center bg-ink text-paper font-mono text-xs tracking-widest uppercase px-3 py-2 transition-colors duration-200 hover:bg-accent"
           >
             HIRE ME
           </a>
@@ -144,7 +144,7 @@ export default function Navbar() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden bg-paper border-b border-stone px-6 py-6"
           >
-            <ul className="flex flex-col gap-4 font-mono text-xs tracking-[0.16em] uppercase">
+            <ul className="flex flex-col gap-4 font-mono text-xs tracking-widest uppercase">
               {NAV_LINKS.map((item) => (
                 <li key={item.id}>
                   <a

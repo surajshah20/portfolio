@@ -91,7 +91,7 @@ export default function LoadingScreen() {
             type="button"
             onClick={handleEnter}
             autoFocus
-            className="group inline-flex items-center gap-3 border border-ink bg-ink text-paper px-6 py-2.5 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors duration-200 hover:bg-paper hover:text-ink"
+            className="group inline-flex items-center gap-3 border border-ink bg-ink text-paper px-6 py-2.5 font-mono text-xs tracking-widest uppercase transition-colors duration-200 hover:bg-paper hover:text-ink"
           >
             <span>ENTER</span>
             <span

@@ -31,14 +31,14 @@ export default function Hero() {
             transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
             className="order-3 min-[600px]:order-2 min-[900px]:order-1 min-[900px]:col-span-5 relative z-20 pb-2 min-[900px]:pb-10 space-y-5"
           >
-            <p className="font-sans text-[15px] leading-relaxed text-ink/75 max-w-[320px]">
+            <p className="font-sans text-[15px] leading-relaxed text-ink/80 max-w-[320px]">
               {profile.heroCaption}
             </p>
 
             <div>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase text-ink border-b border-ink pb-0.5 transition-colors duration-200 hover:text-accent hover:border-accent"
+                className="group inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-ink border-b border-ink pb-0.5 transition-colors duration-200 hover:text-accent hover:border-accent"
               >
                 <span>SELECTED WORK</span>
                 <ArrowDownRight
@@ -55,7 +55,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-              className="font-display font-normal uppercase tracking-[-0.02em] leading-[0.9] text-ink text-[clamp(3.5rem,15vw,6.5rem)] select-none"
+              className="font-display font-normal uppercase tracking-tight leading-[0.9] text-ink text-[clamp(3.5rem,15vw,6.5rem)] select-none"
             >
               I&apos;M SURAJ<span className="text-accent">.</span>
             </motion.h1>
@@ -91,7 +91,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-              className="font-display font-normal uppercase tracking-[-0.02em] leading-[0.9] text-ink text-[clamp(4rem,min(11.5vw,14.5vh),10.25rem)] select-none"
+              className="font-display font-normal uppercase tracking-tight leading-[0.9] text-ink text-[clamp(4rem,min(11.5vw,14.5vh),10.25rem)] select-none"
             >
               I&apos;M SURAJ<span className="text-accent">.</span>
             </motion.h1>

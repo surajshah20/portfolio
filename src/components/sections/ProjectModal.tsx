@@ -51,18 +51,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Header bar */}
             <div className="flex items-start justify-between gap-4 pb-6 border-b border-stone">
               <div>
-                <div className="flex items-center gap-3 font-body text-xs text-ash mb-2">
+                <div className="flex items-center gap-3 font-sans text-[13px] text-ash mb-2">
                   <span>{project.year}</span>
                   <span>/</span>
                   <span className="text-accent font-medium">{project.status}</span>
                 </div>
                 <h2
                   id="modal-project-title"
-                  className="font-display text-4xl sm:text-5xl uppercase tracking-[-0.01em] leading-none text-ink"
+                  className="font-display font-normal text-4xl sm:text-5xl uppercase tracking-tight leading-[0.9] text-ink"
                 >
                   {project.title}
                 </h2>
-                <p className="font-body text-sm text-ash mt-2">
+                <p className="font-sans text-sm text-ash mt-2">
                   {project.tagline}
                 </p>
               </div>
@@ -80,23 +80,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Body */}
             <div className="py-6 space-y-8">
               <div>
-                <h3 className="font-body text-xs font-semibold text-ash mb-2">Overview</h3>
+                <h3 className="font-sans text-[13px] font-semibold text-ash mb-2">
+                  Overview
+                </h3>
                 <p className="text-base leading-relaxed text-ink/90">
                   {project.description}
                 </p>
               </div>
 
               <div>
-                <h3 className="font-body text-xs font-semibold text-ash mb-3">
+                <h3 className="font-sans text-[13px] font-semibold text-ash mb-3">
                   Key engineering &amp; outcomes
                 </h3>
                 <ul className="space-y-3">
                   {project.features.map((feat, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-3 text-sm sm:text-base leading-relaxed text-ink/85"
+                      className="flex items-start gap-3 text-base leading-relaxed text-ink/90"
                     >
-                      <span className="font-mono text-xs text-accent mt-1 shrink-0">
+                      <span className="font-mono text-xs text-accent mt-1.5 shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>{feat}</span>
@@ -106,12 +108,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               <div>
-                <h3 className="font-body text-xs font-semibold text-ash mb-3">Stack</h3>
+                <h3 className="font-sans text-[13px] font-semibold text-ash mb-3">
+                  Stack
+                </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="font-body text-xs px-2.5 py-1 border border-stone text-ink"
+                      className="font-sans text-xs px-2.5 py-1 border border-stone text-ink"
                     >
                       {t}
                     </span>
@@ -127,7 +131,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.links.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors hover:bg-accent"
+                  className="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs tracking-widest uppercase px-5 py-3 transition-colors hover:bg-accent"
                 >
                   <span>LIVE DEPLOYMENT</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -138,7 +142,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 border border-ink text-ink font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors hover:bg-ink hover:text-paper"
+                  className="inline-flex items-center gap-2 border border-ink text-ink font-mono text-xs tracking-widest uppercase px-5 py-3 transition-colors hover:bg-ink hover:text-paper"
                 >
                   <Github className="w-4 h-4" aria-hidden="true" />
                   <span>SOURCE CODE</span>

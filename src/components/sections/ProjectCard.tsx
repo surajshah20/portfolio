@@ -33,14 +33,14 @@ export default function ProjectCard({
       >
         {/* Index + Title */}
         <div className="lg:col-span-5 flex items-baseline gap-4">
-          <span className="font-mono text-xs tracking-[0.14em] text-ash group-hover:text-accent transition-colors">
+          <span className="font-mono text-[13px] tracking-widest text-ash group-hover:text-accent transition-colors">
             {num}
           </span>
           <div>
-            <h3 className="font-display text-3xl sm:text-4xl uppercase tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-200">
+            <h3 className="font-display font-normal text-3xl sm:text-4xl uppercase tracking-tight leading-[0.95] text-ink group-hover:text-accent transition-colors duration-200">
               {project.title}
             </h3>
-            <p className="font-body text-xs text-ash mt-1">
+            <p className="font-sans text-[13px] text-ash mt-1.5">
               {project.tagline}
             </p>
           </div>
@@ -48,18 +48,18 @@ export default function ProjectCard({
 
         {/* One-line outcome */}
         <div className="lg:col-span-4">
-          <p className="text-sm sm:text-base text-ink/85 leading-relaxed">
+          <p className="font-sans text-base text-ink/90 leading-relaxed">
             {project.outcome}
           </p>
         </div>
 
-        {/* Stack tags + Year + Action */}
+        {/* Stack tags (12px AA, max 3) + Year + Action */}
         <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4">
           <div className="flex flex-wrap gap-1.5 lg:justify-end">
             {project.tech.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="font-body text-[11px] px-2 py-0.5 border border-stone text-ash"
+                className="font-sans text-xs px-2.5 py-0.5 border border-stone text-ink/80"
               >
                 {t}
               </span>
@@ -67,7 +67,7 @@ export default function ProjectCard({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="font-mono text-xs text-ash">{project.year}</span>
+            <span className="font-mono text-[13px] text-ash">{project.year}</span>
             <span
               aria-hidden="true"
               className="inline-flex h-8 w-8 items-center justify-center border border-stone text-ink transition-all duration-200 group-hover:bg-ink group-hover:text-paper group-hover:border-ink"

@@ -66,7 +66,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="font-display text-5xl sm:text-7xl lg:text-8xl uppercase tracking-[-0.02em] leading-[0.88] mb-16"
+          className="font-display font-normal text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight leading-[0.9] mb-16"
         >
           LET&apos;S WORK
           <br />
@@ -76,12 +76,12 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left: Direct channels */}
           <div className="lg:col-span-5 space-y-8">
-            <p className="text-base leading-relaxed text-ash max-w-md">
+            <p className="font-sans text-base leading-relaxed text-ash max-w-md">
               Open to full-stack engineering roles, contract builds, and technical
               collaborations. Reach out via the form or directly through any channel below.
             </p>
 
-            <div className="border-t border-stone divide-y divide-stone font-body text-sm">
+            <div className="border-t border-stone divide-y divide-stone font-sans text-sm">
               <a
                 href={`mailto:${profile.email}`}
                 className="py-4 flex items-center justify-between group hover:text-accent transition-colors"
@@ -133,16 +133,16 @@ export default function Contact() {
                 <div className="inline-flex h-10 w-10 items-center justify-center bg-accent text-paper">
                   <Check className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-3xl uppercase tracking-tight">
+                <h3 className="font-display font-normal text-3xl uppercase tracking-tight leading-[0.95]">
                   MESSAGE RECEIVED.
                 </h3>
-                <p className="text-sm sm:text-base text-ash">
+                <p className="font-sans text-base text-ash">
                   Thanks for reaching out. I&apos;ll get back to you within 24 hours.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="font-mono text-xs tracking-[0.14em] uppercase border-b border-ink pb-0.5 hover:text-accent hover:border-accent transition-colors"
+                  className="font-mono text-xs tracking-widest uppercase border-b border-ink pb-0.5 hover:text-accent hover:border-accent transition-colors"
                 >
                   SEND ANOTHER MESSAGE
                 </button>
@@ -157,7 +157,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-body text-xs font-medium text-ash mb-2"
+                      className="block font-sans text-[13px] font-medium text-ink/80 mb-2"
                     >
                       Name *
                     </label>
@@ -167,10 +167,10 @@ export default function Contact() {
                       placeholder="Your name"
                       aria-invalid={!!errors.name}
                       {...register("name")}
-                      className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash/50 focus:border-ink focus:outline-none transition-colors"
+                      className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash focus:border-ink focus:outline-none transition-colors"
                     />
                     {errors.name && (
-                      <p role="alert" className="mt-1.5 font-mono text-[11px] text-accent">
+                      <p role="alert" className="mt-1.5 font-sans text-[13px] text-accent">
                         {errors.name.message}
                       </p>
                     )}
@@ -179,7 +179,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-body text-xs font-medium text-ash mb-2"
+                      className="block font-sans text-[13px] font-medium text-ink/80 mb-2"
                     >
                       Email *
                     </label>
@@ -189,10 +189,10 @@ export default function Contact() {
                       placeholder="you@company.com"
                       aria-invalid={!!errors.email}
                       {...register("email")}
-                      className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash/50 focus:border-ink focus:outline-none transition-colors"
+                      className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash focus:border-ink focus:outline-none transition-colors"
                     />
                     {errors.email && (
-                      <p role="alert" className="mt-1.5 font-mono text-[11px] text-accent">
+                      <p role="alert" className="mt-1.5 font-sans text-[13px] text-accent">
                         {errors.email.message}
                       </p>
                     )}
@@ -202,7 +202,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-company"
-                    className="block font-body text-xs font-medium text-ash mb-2"
+                    className="block font-sans text-[13px] font-medium text-ink/80 mb-2"
                   >
                     Company / Organization (optional)
                   </label>
@@ -211,14 +211,14 @@ export default function Contact() {
                     type="text"
                     placeholder="Where you work"
                     {...register("company")}
-                    className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash/50 focus:border-ink focus:outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash focus:border-ink focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-body text-xs font-medium text-ash mb-2"
+                    className="block font-sans text-[13px] font-medium text-ink/80 mb-2"
                   >
                     Project or role details *
                   </label>
@@ -228,17 +228,17 @@ export default function Contact() {
                     placeholder="Tell me about what you're building or hiring for..."
                     aria-invalid={!!errors.message}
                     {...register("message")}
-                    className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash/50 focus:border-ink focus:outline-none transition-colors resize-y"
+                    className="w-full bg-transparent border-b border-stone py-3 text-base text-ink placeholder:text-ash focus:border-ink focus:outline-none transition-colors resize-y"
                   />
                   {errors.message && (
-                    <p role="alert" className="mt-1.5 font-mono text-[11px] text-accent">
+                    <p role="alert" className="mt-1.5 font-sans text-[13px] text-accent">
                       {errors.message.message}
                     </p>
                   )}
                 </div>
 
                 {status === "error" && serverError && (
-                  <p role="alert" className="font-mono text-xs text-accent">
+                  <p role="alert" className="font-sans text-[13px] text-accent">
                     {serverError}
                   </p>
                 )}
@@ -246,7 +246,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex items-center justify-center bg-ink text-paper font-mono text-xs tracking-[0.16em] uppercase px-8 py-4 transition-colors duration-200 hover:bg-accent disabled:opacity-50"
+                  className="inline-flex items-center justify-center bg-ink text-paper font-mono text-xs tracking-widest uppercase px-8 py-4 transition-colors duration-200 hover:bg-accent disabled:opacity-50"
                 >
                   {status === "submitting" ? "SENDING..." : "SEND INQUIRY"}
                 </button>
