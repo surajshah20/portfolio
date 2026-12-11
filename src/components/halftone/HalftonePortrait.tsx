@@ -44,11 +44,11 @@ export default function HalftonePortrait({
   src = "/images/suraj.png",
   fallbackSrcs = DEFAULT_FALLBACKS,
   dotSpacing = 7,
-  minDotRadius = 0.55,
+  minDotRadius = 0.65,
   maxDotRadius = 2.9,
-  gamma = 0.85,
-  contrast = 1.18,
-  shadowLift = 0.18,
+  gamma = 0.8,
+  contrast = 1.32,
+  shadowLift = 0.16,
   pointerRadius = 115,
   inkColor = "#0B0B0B",
   alt = "Halftone portrait of Suraj Kumar Sah",
@@ -423,6 +423,21 @@ export default function HalftonePortrait({
         if (baseRadius < 0.4) continue;
 
         filteredDots.push({ x: cell.x, y: cell.y, baseRadius });
+      }
+
+      // Shift dots down so bottom-most shoulder dots sit flush on y = height (no gap on hairline)
+      if (filteredDots.length > 0) {
+        let maxBottom = 0;
+        for (let i = 0; i < filteredDots.length; i++) {
+          const b = filteredDots[i].y + filteredDots[i].baseRadius;
+          if (b > maxBottom) maxBottom = b;
+        }
+        const bottomGap = height - maxBottom;
+        if (bottomGap > 0) {
+          for (let i = 0; i < filteredDots.length; i++) {
+            filteredDots[i].y += bottomGap;
+          }
+        }
       }
 
       dots = filteredDots;

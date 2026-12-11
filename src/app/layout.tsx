@@ -5,14 +5,14 @@ import "@/app/globals.css";
 const anton = Anton({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-anton",
   display: "swap",
 });
 
 const inter = Inter({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -70,7 +70,7 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="bg-paper text-ink antialiased selection:bg-accent selection:text-paper min-h-screen flex flex-col">
+      <body className="bg-paper text-ink font-sans antialiased selection:bg-accent selection:text-paper min-h-screen flex flex-col">
         {children}
       </body>
     </html>
