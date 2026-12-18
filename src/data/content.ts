@@ -1,326 +1,240 @@
+import blushbookCover from '../assets/covers/blushbook.webp';
+import aasanCover from '../assets/covers/aasan.webp';
+import devguardCover from '../assets/covers/devguard.webp';
+import tendermeroCover from '../assets/covers/tendermero.webp';
+import agencyosCover from '../assets/covers/agencyos.webp';
+import portraitPhoto from '../assets/suraj.webp';
+
+export const photo = { src: portraitPhoto, ratio: 960 / 1200, alt: 'Suraj Kumar Sah, black and white portrait' };
+
 export const profile = {
-  name: "Suraj Kumar Sah",
-  role: "Architecting scalable systems. Shipping real products.",
-  tagline: "FULL-STACK SOFTWARE ENGINEER",
-  location: "Lalitpur, Nepal",
-  email: "suraj27227@gmail.com",
-  phone: "+977 9806840056",
-  github: "https://github.com/surajshah20",
-  linkedin: "https://linkedin.com/in/surajshahcs",
-  heroCaption:
-    "Full-stack engineer building web products and AI tools. Based in Lalitpur, Nepal. Open to work.",
-  summary:
-    "Creator of BlushBook (live commercial SaaS with 55+ print orders fulfilled), Aasan (3D stadium and cinema ticketing at 60 FPS), Agency OS, DevGuard AI, and TenderMero. Specializing in React, Node.js, PostgreSQL, Three.js, and static analysis.",
+  name: 'Suraj Kumar Sah',
+  role: 'Full-stack software engineer',
+  city: 'Lalitpur, Nepal',
+  email: 'suraj27227@gmail.com',
+  github: 'https://github.com/surajshah20',
+  githubHandle: '@surajshah20',
+  linkedin: 'https://linkedin.com/in/surajshahcs',
+  linkedinHandle: '/in/surajshahcs',
+  resume: '/resume/Suraj-Kumar-Sah-Resume.pdf'
 };
 
-export type SkillCategory = {
-  category: string;
-  color: string;
-  items: {
-    name: string;
-    level: number;
-    note?: string;
-  }[];
-};
+export type ArtKind = 'book' | 'stadium' | 'diff' | 'kanban' | 'search';
 
-export const skills: SkillCategory[] = [
-  {
-    category: "Frontend",
-    color: "#5CE7FF",
-    items: [
-      { name: "React & TypeScript", level: 92, note: "Production" },
-      { name: "Three.js / R3F / WebGL", level: 88, note: "60 FPS 3D" },
-      { name: "Zustand & TanStack Query", level: 88, note: "State & Cache" },
-      { name: "Konva.js (HTML5 Canvas)", level: 86, note: "2D Canvas" },
-      { name: "Tailwind CSS & Vite", level: 90, note: "UI & Tooling" },
-      { name: "JavaScript (ES6+) / HTML5 / CSS3", level: 92, note: "Core Standard" },
-    ],
-  },
-  {
-    category: "Backend & APIs",
-    color: "#3B82F6",
-    items: [
-      { name: "Node.js & Express.js", level: 90, note: "Runtime & API" },
-      { name: "RESTful APIs & RBAC", level: 90, note: "Multi-Tenant" },
-      { name: "Zod", level: 86, note: "Schema Validation" },
-      { name: "ESLint API & AST Analysis", level: 84, note: "Static Analysis" },
-      { name: "Octokit & Firecrawl", level: 84, note: "GitHub & Crawl" },
-      { name: "JWT / OAuth / Passport.js / bcrypt", level: 88, note: "Auth & Security" },
-    ],
-  },
-  {
-    category: "Databases & Cloud",
-    color: "#7C5CFF",
-    items: [
-      { name: "PostgreSQL (tsvector / GIN)", level: 90, note: "Full-Text & ACID" },
-      { name: "Prisma ORM & node-pg-migrate", level: 86, note: "Schemas & Migrations" },
-      { name: "Neon", level: 86, note: "Serverless Postgres" },
-      { name: "MongoDB", level: 75, note: "Document DB" },
-      { name: "Cloudinary", level: 85, note: "Media Pipeline" },
-    ],
-  },
-  {
-    category: "Testing & QA",
-    color: "#FF5E5E",
-    items: [
-      { name: "Playwright", level: 84, note: "E2E Automation" },
-      { name: "Axe-Core (WCAG 2.1)", level: 82, note: "Accessibility" },
-      { name: "Chrome DevTools & Three.js Profiling", level: 86, note: "Performance" },
-      { name: "Black-box & Regression Testing", level: 90, note: "58+ Capstone Tests" },
-      { name: "API Testing & Postman", level: 88, note: "API Workflows" },
-    ],
-  },
-  {
-    category: "AI & DevOps",
-    color: "#FFC477",
-    items: [
-      { name: "Google Gemini & Claude API", level: 86, note: "LLM Pipelines" },
-      { name: "Google Antigravity", level: 85, note: "AI Engineering" },
-      { name: "Git & GitHub Actions (CI)", level: 88, note: "CI/CD Workflows" },
-      { name: "Render & Vercel", level: 88, note: "Cloud Hosting" },
-      { name: "jsPDF", level: 86, note: "300 DPI Print PDF" },
-    ],
-  },
-];
-
-export type Project = {
+export interface Project {
   slug: string;
-  title: string;
+  name: string;
+  kind: string;
   year: string;
-  tagline: string;
-  outcome: string;
-  description: string;
-  status: "Live" | "In Progress" | "Completed";
-  tech: string[];
-  features: string[];
-  links: { demo?: string; github?: string };
-  accent: string;
-};
+  metric: { value: string; label: string };
+  summary: string;
+  notes: string[];
+  stack: string[];
+  live?: string;
+  source?: string;
+  art: ArtKind;
+  cover?: { src: string; ratio: number; alt: string };
+  /** Case-study page: the problem, then the decisions that shaped the build. */
+  study: { problem: string; role: string; decisions: { title: string; body: string }[] };
+}
 
-export const projects: Project[] = [
+export const featured: Project[] = [
   {
-    slug: "blushbook",
-    title: "BlushBook",
-    year: "2026",
-    tagline: "Commercial Web-to-Print Photobook SaaS",
-    outcome: "55+ physical print orders fulfilled end-to-end across Nepal",
-    description:
-      "A production web-to-print SaaS enabling customers across Nepal to design, customize, and order physical photobooks, fulfilling 55+ custom print orders end-to-end.",
-    status: "Live",
-    tech: ["React", "Node.js", "Express", "PostgreSQL", "Konva.js", "Zustand", "Cloudinary", "jsPDF"],
-    features: [
-      "Architected an interactive HTML5 Konva.js canvas engine with real-time element transformation, photo pan/zoom cropping geometry, and dynamic snap-alignment guides.",
-      "Engineered a client-side print pipeline using jsPDF to compile 300 DPI production-ready PDFs with automated bleed margins and dynamic spine-width calculations.",
-      "Implemented Zustand state management with multi-step undo/redo history snapshots and automated draft recovery to prevent data loss in long design sessions.",
-      "Cut template load time from ~15s to near-instant by resolving PostgreSQL cold starts through in-memory caching and pre-bundled static snapshots.",
-      "Built REST APIs with role-based access control (Admin/User), PostgreSQL data management, and Cloudinary image handling; ran functional and regression testing across auth, editor, and order flows.",
+    slug: 'blushbook',
+    name: 'BlushBook',
+    kind: 'Web-to-print photobook SaaS',
+    year: '2026',
+    metric: { value: '55+', label: 'printed books delivered across Nepal' },
+    summary:
+      'Customers design a photobook in the browser and receive it printed. I built the canvas editor, the print pipeline and the API behind it.',
+    notes: [
+      'Konva.js canvas engine with live transforms, pan/zoom cropping and snap-alignment guides.',
+      'Client-side jsPDF pipeline that outputs 300 DPI print-ready PDFs with bleed margins and spine width calculated per book.',
+      'Zustand store with multi-step undo/redo and automatic draft recovery for long design sessions.',
+      'Template load cut from ~15s to near-instant by caching around PostgreSQL cold starts.',
+      'REST API with Admin/User roles, Cloudinary image handling, and regression tests across auth, editor and orders.'
     ],
-    links: { demo: "https://getblushbook.com" },
-    accent: "#5CE7FF",
-  },
-  {
-    slug: "aasan",
-    title: "Aasan",
-    year: "2026",
-    tagline: "Interactive 3D Stadium & Cinema Ticketing Platform",
-    outcome: "15,000+ instanced 3D seats at 60 FPS with 80% fewer draw calls",
-    description:
-      "An interactive 3D venue visualization and seat-reservation platform for Nepal (TU Cricket Ground & QFX Cinemas) featuring true eye-level perspective previews before booking.",
-    status: "Live",
-    tech: ["React 18", "TypeScript", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS", "jsPDF"],
-    features: [
-      "Built interactive 3D digital twins of TU Cricket Ground (15,000+ instanced seats) and cinema auditoriums with smooth lerped camera swoops to exact seat eye-coordinates.",
-      "Cut draw calls by 80% (904 to 175) via geometry batching, seat LODs, raycast gating, and an adaptive DPR regulator sustaining 60 FPS on throttled mobile.",
-      "Implemented on-demand WebGL rendering and verified zero Three.js memory leaks across 10 consecutive venue switches through complete buffer and texture disposal.",
-      "Added localized booking with a 5-minute hold timer, simulated Nepali wallets (eSewa, Khalti, Fonepay, IME Pay), and client-side vector A4 PDF / PNG pass exports with Devanagari typography.",
-      "Shipped short URL deep-linking, bilingual i18n (English/Nepali), and an automated 2D SVG accessible fallback for low-end hardware.",
-    ],
-    links: {
-      demo: "https://aasan.vercel.app/",
-      github: "https://github.com/surajshah20/aasan",
+    stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Konva.js', 'Zustand', 'Cloudinary', 'jsPDF'],
+    study: {
+      problem: 'Ordering a printed photobook in Nepal meant sending photos over chat and waiting for a designer. BlushBook lets customers lay out the whole book themselves in the browser, then turns that layout into a file a print shop can use without touching it.',
+      role: 'Solo engineer: editor, print pipeline, API, deployment',
+      decisions: [
+        { title: 'A real canvas editor, not a form', body: 'The editor runs on Konva.js with live transforms, pan and zoom cropping, and snap guides, so people can arrange photos the way they would on paper.' },
+        { title: 'Print files made in the browser', body: 'A client-side jsPDF pipeline outputs 300 DPI PDFs with bleed margins and a spine width calculated for each book, so the print shop gets a file that is ready to go.' },
+        { title: 'Long sessions that never lose work', body: 'A Zustand store keeps multi-step undo and redo, and drafts are recovered automatically if the tab closes halfway through a book.' },
+        { title: 'Templates that open instantly', body: 'Template loads took about 15 seconds when PostgreSQL was waking from a cold start. Caching around that brought them close to instant.' }
+      ]
     },
-    accent: "#E63B2E",
+    live: 'https://getblushbook.com',
+    art: 'book',
+    cover: { src: blushbookCover, ratio: 1600 / 760, alt: 'BlushBook editor with a Nepal travel photobook open' }
   },
   {
-    slug: "devguard-ai",
-    title: "DevGuard AI",
-    year: "2026",
-    tagline: "Autonomous Code Review & Security Analysis Agent",
-    outcome: "AST + Gemini security review generating git .patch fixes (44 tests)",
-    description:
-      "Full-stack security review agent combining deterministic AST static analysis with Google Gemini LLMs to detect vulnerabilities, explain root causes, and propose automated fixes.",
-    status: "Live",
-    tech: ["Node.js", "Express", "React", "Vite", "Google Gemini API", "ESLint", "Zod", "Octokit"],
-    features: [
-      "Architected a full-stack security review agent combining deterministic AST static analysis with Google Gemini LLMs to detect vulnerabilities, explain root causes, and propose automated fixes.",
-      "Designed an in-memory repository inspection engine over the GitHub REST API that bounds file size/counts, redacts credentials (PATs, AWS keys, tokens), and mitigates prompt injection through strict data isolation.",
-      "Built a custom vulnerability detector covering OWASP Top 10 and CWEs (command injection, SQLi, eval, path traversal, weak cryptography) alongside an in-memory ESLint engine with zero disk writes.",
-      "Implemented unified git diff patch generation (.patch) so proposed fixes can be applied directly with git apply.",
-      "Shipped a dark-theme dashboard with severity distribution bars, filtering, and markdown reports, backed by 44 automated tests and a GitHub Actions CI workflow.",
+    slug: 'aasan',
+    name: 'Aasan',
+    kind: '3D stadium & cinema ticketing',
+    year: '2026',
+    metric: { value: '15,000+', label: 'instanced seats rendered at 60 FPS' },
+    summary:
+      'Pick a seat at TU Cricket Ground or a QFX auditorium and see the view from it before you book.',
+    notes: [
+      '3D digital twins of the venues with camera moves that land on each seat’s eye position.',
+      'Draw calls cut from 904 to 175 with geometry batching, seat LODs, raycast gating and an adaptive DPR regulator.',
+      'On-demand rendering and zero Three.js memory leaks across 10 consecutive venue switches.',
+      '5-minute seat holds, simulated eSewa / Khalti / Fonepay / IME Pay, and PDF/PNG passes with Devanagari type.',
+      'English/Nepali UI, short deep links, and an accessible 2D SVG fallback for low-end hardware.'
     ],
-    links: { demo: "https://devguardai-gqng.onrender.com" },
-    accent: "#38BDF8",
-  },
-  {
-    slug: "agency-os",
-    title: "Agency OS",
-    year: "2026",
-    tagline: "Multi-Tenant B2B SaaS Platform for Marketing Agencies",
-    outcome: "Multi-tenant workspaces, 7-role RBAC, Kanban & client approval portal",
-    description:
-      "A full-stack, multi-tenant B2B SaaS platform unifying client CRM, campaign orchestration, content approvals, ad spend analytics, and team operations in a single workspace.",
-    status: "Live",
-    tech: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Node.js", "Express", "Prisma", "PostgreSQL"],
-    features: [
-      "Enforced backend tenant isolation (x-agency-id scoping across all Prisma queries) allowing users to switch between isolated agency workspaces without re-authenticating.",
-      "Implemented granular policy-based RBAC in Express middleware across 7 personas: Agency Owner, Admin, Campaign Manager, Designer, Content Writer, Marketing Executive, and External Client.",
-      "Built multi-platform campaign lifecycles paired with an interactive 5-column Kanban board, detail side panels, and threaded team comments.",
-      "Created a Content Studio with immutable creative version history (V1 to V2) and an external client approval portal.",
-      "Added subscription tier quotas, multi-currency support (NPR, USD, EUR, GBP, INR), and hybrid JWT + httpOnly cookie authentication.",
-    ],
-    links: {
-      demo: "https://campaign-management-system-silk.vercel.app/",
-      github: "https://github.com/surajshah20/campaign-management-system",
+    stack: ['React 18', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'Tailwind CSS', 'jsPDF'],
+    study: {
+      problem: 'When you book a seat at a stadium or cinema, you usually can’t tell what you’ll actually see from it. Aasan shows the real view from every seat in a 3D model of the venue, and it needs to run smoothly on the mid-range phones most people in Nepal use.',
+      role: 'Solo engineer: 3D scenes, booking flow, performance work',
+      decisions: [
+        { title: 'Digital twins of real venues', body: 'TU Cricket Ground and QFX auditoriums are modelled in 3D, and the camera moves to each seat’s eye position so the preview matches the real view.' },
+        { title: 'From 904 draw calls to 175', body: 'Geometry batching, seat level-of-detail, raycast gating and an adaptive pixel-ratio regulator keep 15,000+ instanced seats at 60 FPS.' },
+        { title: 'No leaks across venue switches', body: 'Rendering happens only on demand, and memory stays flat across 10 venue switches in a row.' },
+        { title: 'A booking flow built for Nepal', body: 'Five-minute seat holds, simulated eSewa, Khalti, Fonepay and IME Pay checkout, tickets in Devanagari, an English and Nepali interface, and a 2D fallback for low-end devices.' }
+      ]
     },
-    accent: "#0B0B0B",
+    live: 'https://aasan.vercel.app/',
+    source: 'https://github.com/surajshah20/aasan',
+    art: 'stadium',
+    cover: { src: aasanCover, ratio: 1600 / 772, alt: 'Aasan seat view from the pavilion at TU International Cricket Ground' }
   },
   {
-    slug: "tendermero",
-    title: "TenderMero",
-    year: "2026",
-    tagline: "Centralized Procurement & Tender Intelligence Platform",
-    outcome: "AI tender ingestion (Firecrawl + Claude) with PostgreSQL GIN search",
-    description:
-      "An institutional-grade tender aggregation platform for Nepal, collecting, standardizing, and indexing public procurement notices from PPMO and e-GP portals into a searchable marketplace.",
-    status: "Live",
-    tech: ["React 18", "Node.js", "Express", "PostgreSQL", "TanStack Query", "Firecrawl", "Claude AI", "Neon", "Vite"],
-    features: [
-      "Built an asynchronous AI ingestion pipeline using Firecrawl and Claude AI schema extraction to turn heterogeneous public notices into typed JSON records with deadline tracking.",
-      "Implemented PostgreSQL full-text search via tsvector and GIN indexing with automated triggers, SHA-256 deduplication, and exponential backoff retries.",
-      "Designed relational schemas on Neon with node-pg-migrate migrations and ACID transaction rollbacks for multi-record ingestion.",
-      "Built a React 18 dashboard with TanStack Query v5 for background revalidation, instant sector filtering, and personal watchlist tracking.",
-      "Secured endpoints with hybrid JWT + rotating httpOnly refresh cookies, rate limiting, and Admin/Bidder RBAC.",
+    slug: 'devguard',
+    name: 'DevGuard AI',
+    kind: 'Code review & security agent',
+    year: '2026',
+    metric: { value: '44', label: 'automated tests behind every patch it writes' },
+    summary:
+      'Point it at a repository and it finds vulnerabilities, explains them, and writes a .patch you can apply with git apply.',
+    notes: [
+      'Deterministic AST analysis combined with Google Gemini to find issues and explain root causes.',
+      'In-memory repo inspection over the GitHub API with size limits, credential redaction and prompt-injection isolation.',
+      'Detectors for OWASP Top 10 and common CWEs, plus an in-memory ESLint engine with zero disk writes.',
+      'Unified-diff patch generation so fixes apply directly with git apply.',
+      'Dashboard with severity distribution and markdown reports, CI on GitHub Actions.'
     ],
-    links: {
-      demo: "https://tender-mero.vercel.app/",
-      github: "https://github.com/surajshah20/TenderMero",
+    stack: ['Node.js', 'Express', 'React', 'Vite', 'Gemini API', 'ESLint', 'Zod', 'Octokit'],
+    study: {
+      problem: 'Code review catches style issues but often misses security problems, and when a scanner does flag something, someone still has to work out the fix. DevGuard reads a GitHub repository, explains each issue, and writes the fix as a patch.',
+      role: 'Solo engineer: analysis engine, AI layer, dashboard, CI',
+      decisions: [
+        { title: 'Deterministic analysis first, AI second', body: 'AST analysis and an in-memory ESLint engine find the issues. Google Gemini then explains the root cause, so the AI only explains findings and never decides what counts as one.' },
+        { title: 'Safe by default', body: 'Repositories are read in memory over the GitHub API, with size limits, credential redaction and prompt-injection isolation, and nothing is written to disk.' },
+        { title: 'Fixes you can apply', body: 'Each fix is a unified diff that applies with git apply, backed by 44 automated tests.' },
+        { title: 'Reports people read', body: 'A dashboard shows how severe the issues are, exports markdown reports, and runs in CI on GitHub Actions.' }
+      ]
     },
-    accent: "#5CE7FF",
+    live: 'https://devguardai-gqng.onrender.com',
+    source: 'https://github.com/surajshah20/devguardai',
+    art: 'diff',
+    cover: { src: devguardCover, ratio: 1389 / 600, alt: 'DevGuard AI scan of the Agency OS repository finishing in 8.56 seconds with no issues found' }
   },
   {
-    slug: "explorehimalaya",
-    title: "ExploreHimalaya",
-    year: "2026",
-    tagline: "Trekking Booking Platform",
-    outcome: "Multi-tier itinerary booking, REST API & PostgreSQL workflow",
-    description:
-      "An end-to-end trekking booking application with destination pages, interactive booking workflows, and payment integration for multi-tier packages.",
-    status: "Completed",
-    tech: ["React", "Node.js", "Express", "PostgreSQL"],
-    features: [
-      "Destination exploration and booking workflows for multi-tier trekking packages across the Himalayas.",
-      "Robust RESTful API endpoints handling itinerary selection, booking state, and payment transactions.",
-      "PostgreSQL relational database modeling routes, client bookings, and guide assignments.",
-      "Seamless client-to-server integration with responsive UI and verified deployment workflows.",
+    slug: 'agency-os',
+    name: 'Agency OS',
+    kind: 'Multi-tenant SaaS for marketing agencies',
+    year: '2026',
+    metric: { value: '7 roles', label: 'from owner to external client, enforced by policy' },
+    summary:
+      'One workspace for an agency’s clients, campaigns, content approvals and ad spend, with each agency fully isolated.',
+    notes: [
+      'Tenant isolation enforced on every Prisma query, so users switch agencies without signing in again.',
+      'Policy-based RBAC across owner, admin, campaign manager, designer, writer, marketing executive and external client.',
+      'Campaign lifecycles on a 5-column Kanban board with side panels and threaded comments.',
+      'Content Studio with immutable version history and an approval portal for clients.',
+      'Plan quotas, five currencies, and hybrid JWT + httpOnly cookie auth.'
     ],
-    links: {
-      demo: "https://explorehimalaya.vercel.app",
-      github: "https://github.com/surajshah20/explorehimalaya",
+    stack: ['React 18', 'TypeScript', 'Vite', 'TanStack Query', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
+    study: {
+      problem: 'Marketing agencies juggle clients, campaigns, content approvals and ad budgets across chat, spreadsheets and email. Agency OS puts it all in one workspace, and keeps every agency’s data separate from every other agency’s.',
+      role: 'Solo engineer: data model, auth and permissions, front end',
+      decisions: [
+        { title: 'Isolation in every query', body: 'Every Prisma query is scoped to the current agency, and people who belong to several agencies switch between them without signing in again.' },
+        { title: 'Permissions as policies', body: 'Seven roles, from owner to external client, are enforced by policies instead of checks scattered through the code.' },
+        { title: 'Work that moves on a board', body: 'Campaigns move through a five-column Kanban board with side panels and threaded comments.' },
+        { title: 'Approvals with a paper trail', body: 'The Content Studio keeps version history that can’t be edited, and clients approve content in their own portal.' }
+      ]
     },
-    accent: "#34D2F2",
+    live: 'https://campaign-management-system-silk.vercel.app/',
+    source: 'https://github.com/surajshah20/campaign-management-system',
+    art: 'kanban',
+    cover: { src: agencyosCover, ratio: 1145 / 438, alt: 'Agency OS task board with campaigns across five status columns' }
   },
   {
-    slug: "primetrade",
-    title: "PrimeTrade",
-    year: "2025",
-    tagline: "Trading Platform & Dashboard",
-    outcome: "JWT + RBAC protected trading routes backed by PostgreSQL",
-    description:
-      "A trading platform backend and React dashboard with JWT authentication, role-based access control, and protected PostgreSQL-backed routes.",
-    status: "Completed",
-    tech: ["React", "Node.js", "Express", "PostgreSQL", "JWT"],
-    features: [
-      "Role-based access control and JWT authentication securing trader and admin accounts.",
-      "React dashboard interface with protected backend routes and transaction logs.",
-      "Full CRUD workflows and trade order processing backed by PostgreSQL.",
+    slug: 'tendermero',
+    name: 'TenderMero',
+    kind: 'Procurement & tender search',
+    year: '2026',
+    metric: { value: 'Daily', label: 'tender updates from public procurement portals' },
+    summary:
+      'Collects public tenders from scattered sources, structures them with AI, and makes them searchable in one place.',
+    notes: [
+      'Ingestion with Firecrawl, structured into clean records with Claude.',
+      'PostgreSQL tsvector columns with GIN indexes for fast full-text search.',
+      'React 18 front end on a Node.js / Express API.'
     ],
-    links: {
-      github: "https://github.com/surajshah20/primetrade-backend",
+    stack: ['React 18', 'Node.js', 'Express', 'PostgreSQL', 'Firecrawl', 'Claude API'],
+    study: {
+      problem: 'Public tenders in Nepal are spread across several portals in inconsistent formats, so finding the ones that matter takes hours. TenderMero collects them, structures them, and makes them searchable in one place.',
+      role: 'Solo engineer: ingestion, data model, search, front end',
+      decisions: [
+        { title: 'Collect, then structure', body: 'Firecrawl collects notices from the source portals, and Claude turns each one into a clean, consistent record.' },
+        { title: 'Search in the database', body: 'PostgreSQL tsvector columns with GIN indexes give fast full-text search without running a separate search service.' },
+        { title: 'Filters that match how buyers think', body: 'Notices can be filtered by sector and status in a React 18 front end on a Node.js and Express API.' }
+      ]
     },
-    accent: "#FF9E5E",
-  },
-  {
-    slug: "ai-solutions",
-    title: "AI-Solutions",
-    year: "2026",
-    tagline: "AI Startup Platform & CMS (Capstone)",
-    outcome: "Custom CMS & AI triage assistant verified by 58 black-box tests",
-    description:
-      "A full-stack capstone project featuring a custom content management system, bcrypt-secured admin dashboard, and an integrated AI virtual assistant.",
-    status: "Completed",
-    tech: ["Node.js", "Express", "PostgreSQL", "EJS", "bcrypt"],
-    features: [
-      "Secure admin CMS with full CRUD capabilities, bcrypt password hashing, and session authentication.",
-      "Responsive EJS templates for public company pages, inquiry forms, and event schedules.",
-      "Integrated AI virtual assistant providing automated user support and lead triage.",
-      "Validated system reliability and edge-case resilience through 58 documented black-box test cases.",
-    ],
-    links: {
-      github: "https://github.com/surajshah20/ai-solutions",
-    },
-    accent: "#FFC477",
-  },
-  {
-    slug: "ledger",
-    title: "Ledger Dashboard",
-    year: "2025",
-    tagline: "Finance & Expense Analytics Dashboard",
-    outcome: "Zero-framework reactive store with Chart.js cash-flow analytics",
-    description:
-      "A responsive personal finance dashboard featuring real-time balance analytics, transaction CRUD, simulated role-based access, and centralized state management.",
-    status: "Completed",
-    tech: ["Vanilla JavaScript (ES6+)", "HTML5", "CSS3", "Chart.js"],
-    features: [
-      "Developed a responsive personal finance dashboard with balance analytics, transaction CRUD, simulated role-based access, and light/dark themes.",
-      "Engineered a lightweight reactive state store in vanilla JS with localStorage, keeping UI and data in sync without an external framework.",
-      "Integrated Chart.js for visualizing spending dynamics, cash-flow trends, and balance analytics.",
-      "Implemented simulated role-based UI toggling (Admin/Viewer) with custom themed components.",
-    ],
-    links: {
-      demo: "https://finance-dashboardui.netlify.app/",
-      github: "https://github.com/surajshah20/finance-dashboard",
-    },
-    accent: "#7C5CFF",
-  },
+    live: 'https://tender-mero.vercel.app/',
+    source: 'https://github.com/surajshah20/TenderMero',
+    art: 'search',
+    cover: { src: tendermeroCover, ratio: 1464 / 823, alt: 'TenderMero tender search with sector filters' }
+  }
 ];
 
-export const timeline = [
-  {
-    date: "Jan 2026 - Present",
-    title: "Full-Stack Software Engineer, BlushBook",
-    org: "BlushBook (Commercial Web-to-Print SaaS)",
-    description:
-      "Architected and deployed a commercial web-to-print photobook SaaS fulfilling 55+ physical print orders across Nepal. Developed the HTML5 Konva.js canvas engine, jsPDF 300 DPI client-side print pipeline, and near-instant template loading through PostgreSQL cold-start optimizations.",
-  },
-  {
-    date: "2026",
-    title: "Creator & Lead Developer, Aasan, Agency OS, DevGuard AI & TenderMero",
-    org: "Independent Production Systems",
-    description:
-      "Built Aasan (3D WebGL venue ticketing with 15,000+ instanced seats at 60 FPS), Agency OS (multi-tenant B2B SaaS with 7-role RBAC), DevGuard AI (AST + Gemini security reviewer generating git .patch fixes), and TenderMero (AI procurement intelligence with PostgreSQL GIN search).",
-  },
-  {
-    date: "2023 - 2026",
-    title: "BSc (Hons) Computer Systems Engineering",
-    org: "ISMT College, Lalitpur (Affiliated with the University of Sunderland, UK)",
-    description:
-      "Final-year results published; official degree certificate pending convocation. Strong foundation in software architecture, static analysis, distributed systems, and REST API design.",
-  },
-  {
-    date: "2025 - 2026",
-    title: "Full-Stack Web & Systems Developer",
-    org: "Independent & Capstone Engineering",
-    description:
-      "Delivered production-grade platforms including ExploreHimalaya booking system, PrimeTrade trading dashboard, Ledger vanilla JS finance analytics, and the AI-Solutions capstone verified with 58 documented black-box test cases.",
-  },
+export const archive = [
+  { name: 'ExploreHimalaya', kind: 'Trekking booking platform', detail: 'Multi-tier itinerary booking on a REST API and PostgreSQL', stack: 'React, Node.js, Express', year: '2026' },
+  { name: 'AI-Solutions', kind: 'AI startup platform & CMS, capstone', detail: 'Custom CMS and AI triage assistant, verified by 58 black-box tests', stack: 'Node.js, Express, PostgreSQL', year: '2026' },
+  { name: 'PrimeTrade', kind: 'Trading dashboard', detail: 'JWT + RBAC protected trading routes backed by PostgreSQL', stack: 'React, Node.js, Express', year: '2025' },
+  { name: 'Ledger', kind: 'Finance analytics dashboard', detail: 'A reactive store with no framework, and Chart.js cash-flow analytics', stack: 'Vanilla JS, HTML, CSS', year: '2025' }
 ];
+
+export const stats = [
+  { to: 55, suffix: '+', label: 'printed photobooks shipped to real customers' },
+  { to: 9, suffix: '', label: 'projects built and deployed' },
+  { to: 102, suffix: '+', label: 'automated and QA tests written' },
+  { to: 80, suffix: '%', label: 'fewer draw calls in Aasan after optimisation' }
+];
+
+export const stack = [
+  { title: 'Frontend', wide: true, items: ['React & TypeScript', 'Three.js / R3F / WebGL', 'Zustand & TanStack Query', 'Konva.js canvas', 'Tailwind CSS & Vite'] },
+  { title: 'Backend & APIs', items: ['Node.js & Express', 'REST APIs & RBAC', 'Zod', 'ESLint API & AST analysis', 'JWT / OAuth / Passport'] },
+  { title: 'Data', items: ['PostgreSQL (tsvector / GIN)', 'Prisma & node-pg-migrate', 'Neon', 'MongoDB', 'Cloudinary'] },
+  { title: 'Testing', items: ['Playwright', 'Axe-Core (WCAG 2.1)', 'Three.js profiling', 'Regression testing', 'Postman'] },
+  { title: 'AI & shipping', items: ['Gemini & Claude APIs', 'Firecrawl & Octokit', 'GitHub Actions CI', 'Vercel & Render', 'jsPDF'] }
+];
+
+export const journey = [
+  {
+    when: 'Jan 2026 – now',
+    title: 'Full-stack software engineer, BlushBook',
+    body: 'Built and run a commercial web-to-print SaaS: the Konva.js editor, the 300 DPI PDF pipeline, and the API. 55+ printed orders delivered.'
+  },
+  {
+    when: '2026',
+    title: 'Creator & lead developer, independent products',
+    body: 'Aasan, Agency OS, DevGuard AI and TenderMero, each designed, built and deployed end to end.'
+  },
+  {
+    when: '2025 – 2026',
+    title: 'Full-stack web & systems developer',
+    body: 'ExploreHimalaya, PrimeTrade, Ledger, and the AI-Solutions capstone with 58 documented black-box tests.'
+  },
+  {
+    when: '2023 – 2026',
+    title: 'BSc (Hons) Computer Systems Engineering',
+    body: 'ISMT College, Lalitpur, affiliated with the University of Sunderland. Results published; certificate pending convocation.'
+  }
+];
+
+export const marquee = ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Three.js', 'Zustand', 'Playwright', 'Konva.js', 'Prisma'];
