@@ -2,7 +2,7 @@
 
 Monochrome editorial developer portfolio for **Suraj Kumar Sah** (Full-Stack Software Engineer), built with **React 19**, **Vite 8**, **TypeScript**, **GSAP**, **Motion**, **Lenis**, and **Three.js**. Uses React Bits primitives (`src/components/reactbits`, license in that folder).
 
-**Live:** [https://surajkumarsah.vercel.app/](https://surajkumarsah.vercel.app/)
+**Live:** [https://surajkumars.com.np](https://surajkumars.com.np)
 
 ---
 
