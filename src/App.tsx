@@ -82,10 +82,13 @@ function Preloader({ onDone }: { onDone: () => void }) {
     if (skip) { onDone(); return; }
     try { sessionStorage.setItem('sks-v3', '1'); } catch { /* ignore */ }
     const n = { v: 0 };
-    const tl = gsap.timeline({ onComplete: onDone });
+    const tl = gsap.timeline();
     tl.to(n, { v: 100, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(n.v)); } })
       .to(root.current!.querySelector('.pre-bar'), { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0)
-      .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '+=0.1');
+      // Start the hero intro while the preloader still covers the screen, so the hero is never
+      // seen in its finished state first and then replayed (the "loads twice" flash).
+      .call(onDone, [], '+=0.1')
+      .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '>0.05');
     return () => { tl.kill(); };
   }, [skip, onDone]);
   if (skip) return null;
@@ -136,17 +139,17 @@ function Hero({ ready }: { ready: boolean }) {
     if (!ready || reduceMotion()) return;
     const el = root.current!;
     const ctx = gsap.context(() => {
-    const split = SplitText.create(el.querySelector('.hero-title')!, { type: 'lines', mask: 'lines' });
-    const tl = gsap.timeline();
-    tl.from(el.querySelector('.hero-img img'), { scale: 1.14, duration: 2.2, ease: 'expo.out' }, 0)
-      .from(el.querySelector('.hero-img'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0)
-      .from(split.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.5)
-      .fromTo(el.querySelectorAll('.hero-index li, .hero-meta > *'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0.8);
-    // slow parallax as the hero scrolls away
-    gsap.to(el.querySelector(".hero-img img"), {
-      yPercent: 12, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true }
-    });
-    return () => { split.revert(); };
+      const split = SplitText.create(el.querySelector('.hero-title')!, { type: 'lines', mask: 'lines' });
+      const tl = gsap.timeline();
+      tl.from(el.querySelector('.hero-img img'), { scale: 1.14, duration: 2.2, ease: 'expo.out' }, 0)
+        .from(el.querySelector('.hero-img'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0)
+        .from(split.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.5)
+        .fromTo(el.querySelectorAll('.hero-index li, .hero-meta > *'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0.8);
+      // slow parallax as the hero scrolls away
+      gsap.to(el.querySelector(".hero-img img"), {
+        yPercent: 12, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true }
+      });
+      return () => { split.revert(); };
     }, el);
     // revert puts every tweened element back to its CSS state, so a re-run never starts from a half-finished frame
     return () => ctx.revert();
