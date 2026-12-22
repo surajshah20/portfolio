@@ -387,23 +387,49 @@ function Contact() {
 
 function Footer() {
   const name = useRef<HTMLParagraphElement>(null);
-  // fit the giant name to the full width
+  const time = useKathmanduTime();
   useEffect(() => {
     const el = name.current!;
+    // fit the giant name exactly inside the footer's content box (padding excluded)
     const fit = () => {
       el.style.fontSize = '100px';
-      const w = el.parentElement!.clientWidth;
-      el.style.fontSize = `${(100 * w) / el.getBoundingClientRect().width * 0.995}px`;
+      const parent = el.parentElement!;
+      const cs = getComputedStyle(parent);
+      const w = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      el.style.fontSize = `${Math.floor((100 * w) / el.getBoundingClientRect().width * 10) / 10}px`;
     };
     fit();
     document.fonts?.ready.then(fit);
     window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    if (reduceMotion()) return () => window.removeEventListener('resize', fit);
+    // letters rise into place once, when the footer comes into view
+    // IntersectionObserver rather than ScrollTrigger: the page above keeps changing height while
+    // images load, which left ScrollTrigger's start point stale and the name invisible on phones.
+    const split = SplitText.create(el, { type: 'chars' });
+    gsap.set(split.chars, { yPercent: 60, opacity: 0 });
+    let t: gsap.core.Tween | undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      t = gsap.to(split.chars, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.035 });
+    }, { threshold: 0.2 });
+    io.observe(el);
+    return () => { window.removeEventListener('resize', fit); io.disconnect(); t?.kill(); split.revert(); };
   }, []);
   return (
     <footer className="footer">
-      <div className="footer-row mono">
-        <span>© 2026</span>
+      <div className="footer-grid">
+        <p className="footer-lead">Open to full-stack roles and good problems.</p>
+        <ul className="footer-links">
+          <li><a className="ulink" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a className="ulink" href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a className="ulink" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a className="ulink" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a></li>
+        </ul>
+      </div>
+      <div className="footer-row">
+        <span>© 2026 Suraj Kumar Sah</span>
+        <span>Lalitpur, Nepal — {time}</span>
         <a href="#top" onClick={e => { e.preventDefault(); scrollToId('top'); }}>Back to top ↑</a>
       </div>
       <p className="footer-name" ref={name} aria-hidden>Suraj Kumar Sah</p>
