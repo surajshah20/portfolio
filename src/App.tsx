@@ -211,14 +211,15 @@ function ProjectImage({ src, alt, ratio }: { src: string; alt: string; ratio: nu
       scrollTrigger: { trigger: el, start: 'top 85%', once: true }
     });
     const i = gsap.from(el.querySelector('img'), {
-      scale: 1.15, duration: 1.8, ease: 'expo.out',
+      y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.15, clearProps: 'transform,opacity',
       scrollTrigger: { trigger: el, start: 'top 85%', once: true }
     });
     return () => { t.scrollTrigger?.kill(); t.kill(); i.scrollTrigger?.kill(); i.kill(); };
   }, []);
   return (
-    <figure className="pimg" ref={fig} style={{ aspectRatio: String(ratio) }}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    // Every screenshot sits whole on the same 16:10 stage, so the list reads evenly and nothing is cropped.
+    <figure className="pimg" ref={fig}>
+      <img src={src} alt={alt} loading="lazy" decoding="async" width={1000} height={Math.round(1000 / ratio)} />
     </figure>
   );
 }
