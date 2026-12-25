@@ -139,17 +139,17 @@ function Hero({ ready }: { ready: boolean }) {
     if (!ready || reduceMotion()) return;
     const el = root.current!;
     const ctx = gsap.context(() => {
-      const split = SplitText.create(el.querySelector('.hero-title')!, { type: 'lines', mask: 'lines' });
-      const tl = gsap.timeline();
-      tl.from(el.querySelector('.hero-img img'), { scale: 1.14, duration: 2.2, ease: 'expo.out' }, 0)
-        .from(el.querySelector('.hero-img'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0)
-        .from(split.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.5)
-        .fromTo(el.querySelectorAll('.hero-index li, .hero-meta > *'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0.8);
-      // slow parallax as the hero scrolls away
-      gsap.to(el.querySelector(".hero-img img"), {
-        yPercent: 12, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true }
-      });
-      return () => { split.revert(); };
+    const split = SplitText.create(el.querySelector('.hero-title')!, { type: 'lines', mask: 'lines' });
+    const tl = gsap.timeline();
+    tl.from(el.querySelector('.hero-img img'), { scale: 1.14, duration: 2.2, ease: 'expo.out' }, 0)
+      .from(el.querySelector('.hero-img'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0)
+      .from(split.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.5)
+      .fromTo(el.querySelectorAll('.hero-index li, .hero-meta > *'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0.8);
+    // slow parallax as the hero scrolls away
+    gsap.to(el.querySelector(".hero-img img"), {
+      yPercent: 12, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true }
+    });
+    return () => { split.revert(); };
     }, el);
     // revert puts every tweened element back to its CSS state, so a re-run never starts from a half-finished frame
     return () => ctx.revert();
@@ -228,7 +228,7 @@ function Work() {
     <section className="work" id="work">
       <div className="sec-head">
         <RevealHeading className="sec-title">Selected work</RevealHeading>
-        <p className="sec-note mono">{featured.length} products, designed, built and deployed</p>
+        <p className="sec-note mono">{featured.length} projects, designed, built and deployed</p>
       </div>
 
       {featured.map(p => (
@@ -266,7 +266,7 @@ function Work() {
         <ul className="table">
           {archive.map(a => (
             <li key={a.name}>
-              <span className="t-name">{a.name}</span>
+              <span className="t-name">{a.link ? <a className="ulink" href={a.link} target="_blank" rel="noreferrer">{a.name} ↗</a> : a.name}</span>
               <span className="t-kind">{a.kind}</span>
               <span className="t-detail dim">{a.detail}</span>
               <span className="t-year mono">{a.year}</span>

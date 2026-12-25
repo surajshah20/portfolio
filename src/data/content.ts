@@ -1,4 +1,5 @@
-import blushbookCover from '../assets/covers/blushbook.webp';
+import blushbookCover from '../assets/covers/blushbook-v2.webp';
+import ukaloCover from '../assets/covers/ukalo.webp';
 import aasanCover from '../assets/covers/aasan.webp';
 import devguardCover from '../assets/covers/devguard.webp';
 import tendermeroCover from '../assets/covers/tendermero.webp';
@@ -44,7 +45,7 @@ export const featured: Project[] = [
     name: 'BlushBook',
     kind: 'Web-to-print photobook SaaS',
     year: '2026',
-    metric: { value: '55+', label: 'printed books delivered across Nepal' },
+    metric: { value: 'NPR 1,03,188', label: 'in sales, from 55+ printed books delivered across Nepal' },
     summary:
       'Customers design a photobook in the browser and receive it printed. I built the canvas editor, the print pipeline and the API behind it.',
     notes: [
@@ -67,7 +68,7 @@ export const featured: Project[] = [
     },
     live: 'https://getblushbook.com',
     art: 'book',
-    cover: { src: blushbookCover, ratio: 1600 / 760, alt: 'BlushBook editor with a Nepal travel photobook open' }
+    cover: { src: blushbookCover, ratio: 1374 / 722, alt: 'BlushBook homepage: a shelf of photobook spines with the Korea book pulled out' }
   },
   {
     slug: 'aasan',
@@ -99,6 +100,36 @@ export const featured: Project[] = [
     source: 'https://github.com/surajshah20/aasan',
     art: 'stadium',
     cover: { src: aasanCover, ratio: 1600 / 772, alt: 'Aasan seat view from the pavilion at TU International Cricket Ground' }
+  },
+  {
+    slug: 'ukalo',
+    name: 'Ukalo',
+    kind: 'Trek booking concept, WebGL',
+    year: '2026',
+    metric: { value: '500 m', label: 'nightly climb limit, enforced by an automatic itinerary check' },
+    summary:
+      'A trek booking site that starts with how high you want to go. Drag a height ruler and the real Himalaya fills with colour up to that level. Built at RASH Studio; design and identity by Sagar Shah.',
+    notes: [
+      'Hand-written WebGL draws contours, shading and colour live from measured elevation for four regions, so any height can be the waterline.',
+      'Terrain from Mapzen terrain tiles (SRTM and GMTED2010 data), with trails traced over it between stops.',
+      'All four itineraries follow altitude guidance: no more than 500 m higher per night above 3,000 m, with rest days. An automatic check fails if an edit breaks the rule.',
+      'The photo changes with the trek and with each day as you read the itinerary.',
+      'A booking flow that totals lodges, guide, porter, hotels and gear into a trek pass showing your own climb. It is a demo: nothing is booked or charged.'
+    ],
+    stack: ['WebGL', 'GLSL', 'JavaScript', 'Mapzen terrain tiles', 'SRTM / GMTED2010'],
+    study: {
+      problem: 'Trek sites sell the photograph, but how high you sleep decides how many days you need, which months work and how your body copes. Ukalo makes height the first question: pick an altitude and see which treks reach it.',
+      role: 'Developer at RASH Studio: WebGL map, itinerary checks and booking flow. Naming, identity and art direction by Sagar Shah.',
+      decisions: [
+        { title: 'A real map, drawn live', body: 'The terrain is measured elevation, not a picture. WebGL draws the contours, shading and colour in real time, so the "flood" can stop at any height the ruler points to.' },
+        { title: 'Paced by a rule, not a brochure', body: 'Every itinerary keeps to the usual altitude advice of at most 500 m higher per night above 3,000 m, with rest days. A check fails automatically if an edit breaks that limit.' },
+        { title: 'Photos that follow the reader', body: 'Choosing a trek swaps the opening photograph, and reading down the day-by-day plan swaps it again for that day. Days without a good photo go without one.' },
+        { title: 'Rooms that get simpler as you climb', body: 'Each night is a small floor plan hung at its own height. Choosing Comfort shows private bathrooms only in villages where trekking guides report them.' }
+      ]
+    },
+    live: 'https://rashstudio.in/concepts/ukalo/',
+    art: 'search',
+    cover: { src: ukaloCover, ratio: 1295 / 726, alt: 'Ukalo: a height ruler at 5,364 m beside a contour map of the Khumbu valley, coloured lime up to that height' }
   },
   {
     slug: 'devguard',
@@ -192,7 +223,9 @@ export const featured: Project[] = [
   }
 ];
 
-export const archive = [
+export const archive: { name: string; kind: string; detail: string; stack: string; year: string; link?: string }[] = [
+  { name: 'Jal', kind: 'Paper mill concept site, RASH Studio', detail: 'Hand-written WebGL works out each sheet live; the watermark only shows when light comes through. Design by Sagar Shah', stack: 'WebGL, Blender', year: '2026', link: 'https://rashstudio.in/concepts/jal/' },
+  { name: 'Manzil', kind: 'Lunch carrier concept site, RASH Studio', detail: 'Stack builder and unstacking animation driven by a 3D model with real dimensions. Design by Sagar Shah', stack: 'React, GSAP, Motion, Blender', year: '2026', link: 'https://rashstudio.in/concepts/manzil/' },
   { name: 'ExploreHimalaya', kind: 'Trekking booking platform', detail: 'Multi-tier itinerary booking on a REST API and PostgreSQL', stack: 'React, Node.js, Express', year: '2026' },
   { name: 'AI-Solutions', kind: 'AI startup platform & CMS, capstone', detail: 'Custom CMS and AI triage assistant, verified by 58 black-box tests', stack: 'Node.js, Express, PostgreSQL', year: '2026' },
   { name: 'PrimeTrade', kind: 'Trading dashboard', detail: 'JWT + RBAC protected trading routes backed by PostgreSQL', stack: 'React, Node.js, Express', year: '2025' },
@@ -201,7 +234,7 @@ export const archive = [
 
 export const stats = [
   { to: 55, suffix: '+', label: 'printed photobooks shipped to real customers' },
-  { to: 9, suffix: '', label: 'projects built and deployed' },
+  { to: 12, suffix: '', label: 'projects built and deployed' },
   { to: 102, suffix: '+', label: 'automated and QA tests written' },
   { to: 80, suffix: '%', label: 'fewer draw calls in Aasan after optimisation' }
 ];
@@ -215,6 +248,11 @@ export const stack = [
 ];
 
 export const journey = [
+  {
+    when: '2026 – now',
+    title: 'Co-founder & developer, RASH Studio',
+    body: 'A two-person design and development studio with my brother Sagar Shah. He designs; I build what ships, including the WebGL concept sites Ukalo, Jal and Manzil. rashstudio.in'
+  },
   {
     when: 'Jan 2026 – now',
     title: 'Full-stack software engineer, BlushBook',
