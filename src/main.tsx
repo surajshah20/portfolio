@@ -1,7 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/funnel-display';
-import '@fontsource-variable/funnel-sans';
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
 import './styles.css';
 import App from './App';
 

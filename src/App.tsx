@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,11 +6,14 @@ import { SplitText } from 'gsap/SplitText';
 
 import CommandMenu from './components/CommandMenu';
 import CaseStudy from './components/CaseStudy';
-import RevealHeading from './components/RevealHeading';
-import heroPortrait from './assets/hero-portrait.webp';
-import heroPortraitSm from './assets/hero-portrait-sm.webp';
-import cafePhoto from './assets/suraj-cafe.webp';
-import { archive, featured, journey, profile, stack, stats } from './data/content';
+import Curtain from './components/Curtain';
+import CardDeck from './components/CardDeck';
+import PhysicsPit, { type PitItem } from './components/PhysicsPit';
+import GitHubTile from './components/GitHubTile';
+import portrait from './assets/hero-portrait.webp';
+import facePhoto from './assets/suraj-face.webp';
+import { archive, featured, journey, profile } from './data/content';
+import SkillsTile from './components/SkillsTile';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -66,9 +69,12 @@ function scrollToId(id: string, immediate = false) {
   const el = document.getElementById(id);
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  if (lenis) lenis.scrollTo(el, immediate ? { offset: -64, immediate: true } : { offset: -64, duration: 1.3 });
+  const offset = id === 'top' ? 0 : -16;
+  if (lenis) lenis.scrollTo(el, immediate ? { offset, immediate: true } : { offset, duration: 1.3 });
   else el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
 }
+
+const SECTIONS = ['work', 'about', 'experience', 'contact'] as const;
 
 /* -------------------------------------------------------------- preloader */
 
@@ -76,205 +82,181 @@ function Preloader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const [skip] = useState(() => {
-    try { return reduceMotion() || sessionStorage.getItem('sks-v3') === '1'; } catch { return false; }
+    try { return reduceMotion() || sessionStorage.getItem('sks-v4') === '1'; } catch { return false; }
   });
   useEffect(() => {
     if (skip) { onDone(); return; }
-    try { sessionStorage.setItem('sks-v3', '1'); } catch { /* ignore */ }
+    try { sessionStorage.setItem('sks-v4', '1'); } catch { /* ignore */ }
     const n = { v: 0 };
     const tl = gsap.timeline();
-    tl.to(n, { v: 100, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(n.v)); } })
-      .to(root.current!.querySelector('.pre-bar'), { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0)
-      // Start the hero intro while the preloader still covers the screen, so the hero is never
-      // seen in its finished state first and then replayed (the "loads twice" flash).
-      .call(onDone, [], '+=0.1')
-      .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '>0.05');
+    tl.to(n, { v: 100, duration: 1, ease: 'power2.inOut', onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(n.v)); } })
+      .to(root.current!.querySelector('.pre-dot'), { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      // start the opening sequence while the preloader still covers the page, so nothing plays twice
+      .call(onDone, [], '+=0.05')
+      .to(root.current, { clipPath: 'inset(0 0 100% 0)', duration: 0.85, ease: 'expo.inOut' }, '>0.05');
     return () => { tl.kill(); };
   }, [skip, onDone]);
   if (skip) return null;
   return (
     <div className="pre" ref={root} aria-hidden>
-      <p className="pre-name">Suraj Kumar Sah</p>
-      <p className="pre-num mono"><span ref={num}>0</span></p>
-      <span className="pre-bar" />
+      <p className="pre-name">suraj<span className="pre-dot" /></p>
+      <p className="pre-num"><span ref={num}>0</span></p>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------- nav */
 
-function Nav({ onCmd, forceSolid }: { onCmd: () => void; forceSolid: boolean }) {
+function Nav({ onCmd, onStudy }: { onCmd: () => void; onStudy: boolean }) {
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
+  const [current, setCurrent] = useState<string>('');
+  const links = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+
+  // which section is on screen
   useEffect(() => {
-    const on = () => setSolid(window.scrollY > window.innerHeight - 64);
-    on(); window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
+    if (onStudy) { setCurrent('work'); return; }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setCurrent(e.target.id === 'top' ? '' : e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', ...SECTIONS].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [onStudy]);
+
+  // slide the dark pill under the current link
+  useLayoutEffect(() => {
+    const box = links.current, p = pill.current;
+    if (!box || !p) return;
+    const a = box.querySelector<HTMLElement>(`[data-id="${current}"]`);
+    if (!a) { p.style.opacity = '0'; return; }
+    p.style.opacity = '1';
+    p.style.width = `${a.offsetWidth}px`;
+    p.style.transform = `translateX(${a.offsetLeft}px)`;
+  }, [current]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', open);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); setOpen(false); scrollToId(id); };
   return (
-    <header className={`nav ${open ? 'is-open' : ''} ${solid || forceSolid ? 'is-solid' : ''}`}>
-      <a href="#top" className="nav-name" onClick={go('top')}>Suraj Kumar Sah</a>
-      <nav aria-label="Primary">
-        <a href="#work" onClick={go('work')}>Work</a>
-        <a href="#about" onClick={go('about')}>About</a>
-        <a href="#experience" onClick={go('experience')}>Experience</a>
-        <a href="#contact" onClick={go('contact')}>Contact</a>
-        <a href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
-        <button className="nav-cmd" onClick={onCmd} aria-label="Open command menu (Control or Command plus K)">⌘K</button>
-      </nav>
-      <button className="nav-menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
-    </header>
+    <>
+      <header className="nav">
+        <a href="#top" className="chip logo" onClick={go('top')} aria-label="Suraj Kumar Sah, back to top">
+          <i className="logo-dot" />suraj.
+        </a>
+        <nav className="chip links" aria-label="Primary" ref={links}>
+          <span className="links-pill" ref={pill} aria-hidden />
+          {SECTIONS.map(id => (
+            <a key={id} href={`#${id}`} data-id={id} className={current === id ? 'is-on' : ''} onClick={go(id)} aria-current={current === id ? 'true' : undefined}>
+              {id[0].toUpperCase() + id.slice(1)}
+            </a>
+          ))}
+          <button className="links-cmd" onClick={onCmd} aria-label="Open command menu (Control or Command plus K)">⌘K</button>
+        </nav>
+        <a href="#contact" className="cta" onClick={go('contact')}>Let’s talk <b aria-hidden>↗</b></a>
+        <button className="chip menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
+      </header>
+      <div className={`menu ${open ? 'is-open' : ''}`} id="menu" aria-hidden={!open}>
+        {SECTIONS.map((id, i) => (
+          <a key={id} href={`#${id}`} onClick={go(id)} tabIndex={open ? 0 : -1} style={{ transitionDelay: open ? `${0.08 + i * 0.05}s` : '0s' }}>
+            {id[0].toUpperCase() + id.slice(1)}
+          </a>
+        ))}
+        <p className="menu-foot">
+          <a href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1}>{profile.email}</a>
+          <a href={profile.resume} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>Résumé ↗</a>
+        </p>
+      </div>
+    </>
   );
 }
 
 /* ------------------------------------------------------------------- hero */
 
-function Hero({ ready }: { ready: boolean }) {
+const HERO_ITEMS: PitItem[] = [
+  { id: 'S', shape: 'letter', content: 'S', className: 'c-orange' },
+  { id: 'U', shape: 'letter', content: 'U', className: 'c-lime' },
+  { id: 'R', shape: 'letter', content: 'R', className: 'c-pink' },
+  { id: 'A', shape: 'letter', content: 'A', className: 'c-paper' },
+  { id: 'J', shape: 'letter', content: 'J', className: 'c-ink' },
+  { id: 'face', shape: 'circle', content: <img src={facePhoto} alt="" draggable={false} />, className: 'c-photo' },
+  { id: 'sales', shape: 'pill', content: <><b>NPR 1L+</b> in sales</>, className: 'c-lime' },
+  { id: 'seats', shape: 'pill', content: <><b>15k</b> seats at 60 FPS</>, className: 'c-pink' },
+  { id: 'react', shape: 'pill', content: 'React', className: 'c-paper' },
+  { id: 'three', shape: 'pill', content: 'Three.js', className: 'c-orange' },
+  { id: 'node', shape: 'pill', content: 'Node.js', className: 'c-paper' },
+  { id: 'pg', shape: 'pill', content: 'PostgreSQL', className: 'c-ink' },
+  { id: 'ts', shape: 'pill', content: 'TypeScript', className: 'c-lime' },
+  { id: 'open', shape: 'circle', content: <span>open<br />to<br />work</span>, className: 'c-sticker' },
+  { id: 'star', shape: 'circle', content: '✦', className: 'c-star' },
+  { id: 'live', shape: 'pill', content: <><b>6</b> products live</>, className: 'c-orange' }
+];
+
+function Hero() {
   const time = useKathmanduTime();
-  const root = useRef<HTMLElement>(null);
-  const [hover, setHover] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!ready || reduceMotion()) return;
-    const el = root.current!;
-    const ctx = gsap.context(() => {
-    const split = SplitText.create(el.querySelector('.hero-title')!, { type: 'lines', mask: 'lines' });
-    const tl = gsap.timeline();
-    tl.from(el.querySelector('.hero-img img'), { scale: 1.14, duration: 2.2, ease: 'expo.out' }, 0)
-      .from(el.querySelector('.hero-img'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0)
-      .from(split.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.5)
-      .fromTo(el.querySelectorAll('.hero-index li, .hero-meta > *'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0.8);
-    // slow parallax as the hero scrolls away
-    gsap.to(el.querySelector(".hero-img img"), {
-      yPercent: 12, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true }
-    });
-    return () => { split.revert(); };
-    }, el);
-    // revert puts every tweened element back to its CSS state, so a re-run never starts from a half-finished frame
-    return () => ctx.revert();
-  }, [ready]);
-
   return (
-    <section className={`hero ${hover ? 'has-hover' : ''}`} id="top" ref={root}>
-      <div className="hero-img">
-        <img
-          src={heroPortrait}
-          srcSet={`${heroPortraitSm} 900w, ${heroPortrait} 2000w`}
-          sizes="100vw"
-          alt="Suraj Kumar Sah, black and white portrait"
-          fetchPriority="high"
-        />
-      </div>
-      <div className={`hero-previews ${hover ? 'is-on' : ''}`} aria-hidden>
-        {featured.map(p => p.cover && (
-          <figure key={p.slug} className={`hero-preview ${hover === p.slug ? 'is-active' : ''}`}>
-            <img src={p.cover.src} alt="" loading="lazy" decoding="async" />
-            <figcaption><span>{p.name}</span><span>{p.metric.value} {p.metric.label}</span></figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="hero-inner">
-        <ol className="hero-index mono" aria-label="Selected work">
-          <li className="hero-index-head"><span>Selected work</span><span>Year</span></li>
-          {featured.map(p => (
-            <li key={p.slug} onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)}>
-              <a href={`#${p.slug}`} onFocus={() => setHover(p.slug)} onBlur={() => setHover(null)}
-                onClick={e => { e.preventDefault(); scrollToId(p.slug); }}>
-                <span>{p.name}</span><span className="dim">{p.kind}</span><span>{p.year}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <h1 className="hero-title">
-          I build the hard parts: 3D seat maps, print pipelines and multi-tenant SaaS.
-        </h1>
-        <div className="hero-meta mono">
-          <span><i className="live" /> Full-stack engineer, available for new roles</span>
-          <span>Lalitpur, Nepal — {time}</span>
-          <span className="hero-scroll">Scroll</span>
+    <section className="hero" id="top">
+      <PhysicsPit items={HERO_ITEMS} className="hero-pit" dropDelay={150}>
+        <div className="hero-copy">
+          <p className="hero-label"><span className="live-dot" />Suraj Kumar Sah, full-stack engineer in Lalitpur, Nepal. KTM {time}</p>
+          <h1 className="hero-title">I build the hard parts.</h1>
+          <div className="hero-side">
+            <p className="hero-lead">3D seat maps, print pipelines and multi-tenant SaaS, shipped to real users. Everything here is real: grab it, throw it, click the empty space.</p>
+            <div className="hero-actions">
+              <a className="btn ink" href="#work" onClick={e => { e.preventDefault(); scrollToId('work'); }}>See the work ↓</a>
+              <a className="btn paper" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
+            </div>
+          </div>
         </div>
-      </div>
+      </PhysicsPit>
     </section>
+  );
+}
+
+function Band() {
+  const words = ['Open to work', 'Full-stack', 'React', 'Three.js', 'Node.js', 'PostgreSQL', 'Lalitpur, Nepal', 'Shipping since 2023'];
+  const row = [...words, ...words];
+  return (
+    <div className="band" aria-hidden>
+      <div className="band-a"><div className="band-track">{row.map((w, i) => <span key={i}>{w}<i>✦</i></span>)}</div></div>
+      <div className="band-b"><div className="band-track rev">{row.map((w, i) => <span key={i}>{w}<i>✦</i></span>)}</div></div>
+    </div>
   );
 }
 
 /* ------------------------------------------------------------------- work */
 
-function ProjectImage({ src, alt, ratio }: { src: string; alt: string; ratio: number }) {
-  const fig = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (reduceMotion()) return;
-    const el = fig.current!;
-    const t = gsap.from(el, {
-      clipPath: 'inset(12% 8% 12% 8%)', duration: 1.4, ease: 'expo.out',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-    });
-    const i = gsap.from(el.querySelector('img'), {
-      y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.15, clearProps: 'transform,opacity',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-    });
-    return () => { t.scrollTrigger?.kill(); t.kill(); i.scrollTrigger?.kill(); i.kill(); };
-  }, []);
-  return (
-    // Every screenshot sits whole on the same 16:10 stage, so the list reads evenly and nothing is cropped.
-    <figure className="pimg" ref={fig}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" width={1000} height={Math.round(1000 / ratio)} />
-    </figure>
-  );
-}
-
 function Work() {
   return (
     <section className="work" id="work">
-      <div className="sec-head">
-        <RevealHeading className="sec-title">Selected work</RevealHeading>
-        <p className="sec-note mono">{featured.length} projects, designed, built and deployed</p>
-      </div>
-
-      {featured.map(p => (
-        <article key={p.slug} id={p.slug} className="project">
-          <div className="project-media">
-            {p.cover && (
-              <a href={`${CASE_PREFIX}${p.slug}`} aria-label={`${p.name} case study`} className="project-media-link">
-                <ProjectImage src={p.cover.src} alt={p.cover.alt} ratio={p.cover.ratio} />
-              </a>
-            )}
-          </div>
-          <div className="project-info">
-            <header className="project-head">
-              <h3 className="project-name"><a href={`${CASE_PREFIX}${p.slug}`}>{p.name}</a></h3>
-              <p className="mono dim">{p.kind} — {p.year}</p>
-            </header>
-            <p className="project-metric"><strong>{p.metric.value}</strong> {p.metric.label}</p>
-            <p className="project-summary">{p.summary}</p>
-            <details className="project-notes">
-              <summary>How it was built</summary>
-              <ul>{p.notes.map(n => <li key={n}>{n}</li>)}</ul>
-            </details>
-            <p className="project-stack mono">{p.stack.join(', ')}</p>
-            <p className="project-links">
-              <a className="pill solid" href={`${CASE_PREFIX}${p.slug}`}>Read the case study</a>
-              {p.live && <a className="ulink" href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}
-              {p.source && <a className="ulink" href={p.source} target="_blank" rel="noreferrer">Source ↗</a>}
-            </p>
-          </div>
-        </article>
-      ))}
+      <h2 className="display work-title">Selected <span className="hl">work</span></h2>
+      <CardDeck projects={featured} prefix={CASE_PREFIX} />
 
       <div className="archive">
-        <RevealHeading as="h3" className="archive-title">Earlier builds</RevealHeading>
-        <ul className="table">
-          {archive.map(a => (
-            <li key={a.name}>
-              <span className="t-name">{a.link ? <a className="ulink" href={a.link} target="_blank" rel="noreferrer">{a.name} ↗</a> : a.name}</span>
-              <span className="t-kind">{a.kind}</span>
-              <span className="t-detail dim">{a.detail}</span>
-              <span className="t-year mono">{a.year}</span>
-            </li>
-          ))}
+        <h3 className="archive-title">Earlier builds</h3>
+        <ul className="archive-grid">
+          {archive.map((a, i) => {
+            const inner = (
+              <>
+                <span className="a-top"><b>{a.name}</b><span className="mono">{a.year}</span></span>
+                <span className="a-kind">{a.kind}</span>
+                <span className="a-detail">{a.detail}</span>
+                <span className="a-stack mono">{a.stack}{a.link ? ' ↗' : ''}</span>
+              </>
+            );
+            const tone = ['t-white', 't-lime', 't-pink', 't-white', 't-orange', 't-cobalt'][i % 6];
+            return (
+              <li key={a.name}>
+                {a.link ? <a className={`a-card ${tone}`} href={a.link} target="_blank" rel="noreferrer">{inner}</a> : <div className={`a-card ${tone}`}>{inner}</div>}
+              </li>
+            );
+          })}
         </ul>
-        <a className="ulink more" href={profile.github} target="_blank" rel="noreferrer">More on GitHub {profile.githubHandle} ↗</a>
+        <a className="btn line more" href={profile.github} target="_blank" rel="noreferrer">More on GitHub {profile.githubHandle} ↗</a>
       </div>
     </section>
   );
@@ -283,43 +265,32 @@ function Work() {
 /* ------------------------------------------------------------------ about */
 
 function About() {
-  const p = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (reduceMotion()) return;
-    const split = SplitText.create(p.current!, { type: 'words' });
-    const t = gsap.fromTo(split.words, { opacity: 0.18 }, {
-      opacity: 1, ease: 'none', stagger: 0.05,
-      scrollTrigger: { trigger: p.current!, start: 'top 80%', end: 'bottom 55%', scrub: true }
-    });
-    return () => { t.scrollTrigger?.kill(); t.kill(); split.revert(); };
-  }, []);
   return (
     <section className="about" id="about">
-      <p className="about-label mono">About</p>
-      <figure className="about-photo">
-        <img src={cafePhoto} alt="Suraj Kumar Sah sitting in a café in front of a graffiti mural" loading="lazy" decoding="async" />
+      <figure className="tile t-pink ab-photo">
+        <img src={portrait} alt="Suraj Kumar Sah, black and white portrait" loading="lazy" decoding="async" />
       </figure>
-      <p className="about-text" ref={p}>
-        I’m a full-stack engineer in Lalitpur, Nepal. I care about deterministic state, fast APIs and interfaces that hold up under real
-        load. Most of my work starts as a hard rendering or data problem, like thousands of seats on a mid-range phone or a 300 DPI book
-        from a browser canvas, and ends as something a customer can actually pay for.
-      </p>
-      <dl className="facts">
-        {stats.map(s => (
-          <div key={s.label}>
-            <dt>{s.to.toLocaleString('en-US')}{s.suffix}</dt>
-            <dd>{s.label}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="stack-grid">
-        {stack.map(g => (
-          <div key={g.title}>
-            <h3 className="mono dim">{g.title}</h3>
-            <ul>{g.items.map(i => <li key={i}>{i}</li>)}</ul>
-          </div>
-        ))}
+      <div className="tile t-white ab-text">
+        <p className="label">About</p>
+        <p className="ab-lead">
+          Most of my work starts as a hard rendering or data problem, like thousands of seats on a mid-range phone or a 300 DPI book
+          from a browser canvas, and ends as something a customer can actually pay for.
+        </p>
+        <p className="ab-body">
+          I’m a full-stack engineer in Lalitpur, Nepal. I care about deterministic state, fast APIs and interfaces that hold up under
+          real load. My brother Sagar and I also run RASH, a two-person studio: he designs, I build.
+        </p>
       </div>
+      <div className="tile t-cobalt ab-count">
+        <p className="label">Projects built and deployed</p>
+        <p className="huge">12</p>
+      </div>
+      <GitHubTile />
+      <a className="tile t-orange ab-cta" href="#contact" onClick={e => { e.preventDefault(); scrollToId('contact'); }}>
+        <b>Have something to build? Let’s talk.</b>
+        <span className="arrow-circle" aria-hidden>↗</span>
+      </a>
+      <SkillsTile />
     </section>
   );
 }
@@ -329,18 +300,16 @@ function About() {
 function Experience() {
   return (
     <section className="experience" id="experience">
-      <div className="sec-head">
-        <RevealHeading className="sec-title">Experience</RevealHeading>
-      </div>
-      <ul className="table xp">
-        {journey.map(j => (
-          <li key={j.title}>
-            <span className="t-year mono">{j.when}</span>
-            <span className="t-name">{j.title}</span>
-            <span className="t-detail dim">{j.body}</span>
+      <h2 className="display">Experience</h2>
+      <ol className="xp">
+        {journey.map((j, i) => (
+          <li key={j.title} className="xp-row">
+            <span className={`xp-when ${i < 2 ? 'now' : ''}`}>{j.when}</span>
+            <h3 className="xp-title">{j.title}</h3>
+            <p className="xp-body">{j.body}</p>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
@@ -362,36 +331,45 @@ function Contact() {
   };
   return (
     <section className="contact" id="contact">
-      <p className="mono dim">Contact</p>
-      <RevealHeading className="contact-title">Have something to build? Let’s talk.</RevealHeading>
-      <div className="contact-row">
-        <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <button className="pill" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy'}</button>
-      </div>
-      <div className="contact-grid">
-        <form className="form" onSubmit={submit}>
-          <label>Name<input name="name" required autoComplete="name" /></label>
-          <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-          <label className="full">What are you building or hiring for?<textarea name="message" rows={3} required /></label>
-          <button className="pill solid" type="submit">Write the email</button>
-        </form>
-        <ul className="links">
-          <li><span className="dim">GitHub</span><a className="ulink" href={profile.github} target="_blank" rel="noreferrer">{profile.githubHandle}</a></li>
-          <li><span className="dim">LinkedIn</span><a className="ulink" href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedinHandle}</a></li>
-          <li><span className="dim">Résumé</span><a className="ulink" href={profile.resume} target="_blank" rel="noreferrer">PDF</a></li>
-          <li><span className="dim">Based in</span><span>{profile.city}</span></li>
-        </ul>
+      <div className="contact-card">
+        <h2 className="contact-title">Have something to build? <span>Let’s talk.</span></h2>
+        <div className="contact-row">
+          <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <button className="btn ink" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
+        </div>
+        <div className="contact-grid">
+          <form className="form" onSubmit={submit}>
+            <label>Your name<input name="name" required autoComplete="name" /></label>
+            <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
+            <label className="full">What are you building or hiring for?<textarea name="message" rows={3} required /></label>
+            <button className="btn ink" type="submit">Write the email</button>
+          </form>
+          <ul className="contact-links">
+            <li><span>GitHub</span><a href={profile.github} target="_blank" rel="noreferrer">{profile.githubHandle} ↗</a></li>
+            <li><span>LinkedIn</span><a href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedinHandle} ↗</a></li>
+            <li><span>Résumé</span><a href={profile.resume} target="_blank" rel="noreferrer">PDF ↗</a></li>
+            <li><span>Based in</span><span>{profile.city}</span></li>
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
+
+const FOOTER_ITEMS: PitItem[] = [
+  ...['React', 'TypeScript', 'Three.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Konva.js', 'Zustand', 'Playwright', 'Tailwind', 'WebGL'].map((s, i) => ({
+    id: s, shape: 'pill' as const, content: s, className: ['c-orange', 'c-lime', 'c-pink', 'c-paper', 'c-cobalt'][i % 5]
+  })),
+  { id: 'hi', shape: 'circle', content: <span>say<br />hi</span>, className: 'c-sticker' },
+  { id: 'star2', shape: 'circle', content: '✦', className: 'c-star' }
+];
 
 function Footer() {
   const name = useRef<HTMLParagraphElement>(null);
   const time = useKathmanduTime();
   useEffect(() => {
     const el = name.current!;
-    // fit the giant name exactly inside the footer's content box (padding excluded)
+    // fit the giant name exactly inside the footer's content box
     const fit = () => {
       el.style.fontSize = '100px';
       const parent = el.parentElement!;
@@ -403,16 +381,13 @@ function Footer() {
     document.fonts?.ready.then(fit);
     window.addEventListener('resize', fit);
     if (reduceMotion()) return () => window.removeEventListener('resize', fit);
-    // letters rise into place once, when the footer comes into view
-    // IntersectionObserver rather than ScrollTrigger: the page above keeps changing height while
-    // images load, which left ScrollTrigger's start point stale and the name invisible on phones.
     const split = SplitText.create(el, { type: 'chars' });
-    gsap.set(split.chars, { yPercent: 60, opacity: 0 });
+    gsap.set(split.chars, { yPercent: 70, opacity: 0 });
     let t: gsap.core.Tween | undefined;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
-      t = gsap.to(split.chars, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.035 });
+      t = gsap.to(split.chars, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.04 });
     }, { threshold: 0.2 });
     io.observe(el);
     return () => { window.removeEventListener('resize', fit); io.disconnect(); t?.kill(); split.revert(); };
@@ -422,18 +397,19 @@ function Footer() {
       <div className="footer-grid">
         <p className="footer-lead">Open to full-stack roles and good problems.</p>
         <ul className="footer-links">
-          <li><a className="ulink" href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li><a className="ulink" href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a className="ulink" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a className="ulink" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a></li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a href={profile.resume} target="_blank" rel="noreferrer">Résumé</a></li>
         </ul>
       </div>
+      <PhysicsPit items={FOOTER_ITEMS} className="footer-pit" />
+      <p className="footer-name" ref={name} aria-hidden>suraj kumar sah<span className="o">.</span></p>
       <div className="footer-row">
         <span>© 2026 Suraj Kumar Sah</span>
-        <span>Lalitpur, Nepal — {time}</span>
+        <span>Lalitpur, Nepal, {time}</span>
         <a href="#top" onClick={e => { e.preventDefault(); scrollToId('top'); }}>Back to top ↑</a>
       </div>
-      <p className="footer-name" ref={name} aria-hidden>Suraj Kumar Sah</p>
     </footer>
   );
 }
@@ -442,7 +418,7 @@ function Footer() {
 
 export default function App() {
   useSmoothScroll();
-  const [ready, setReady] = useState(false);
+  const [, setReady] = useState(false);
   const [cmd, setCmd] = useState(0);
   const onReady = useCallback(() => setReady(true), []);
   const slug = useRoute();
@@ -451,23 +427,28 @@ export default function App() {
   useEffect(() => {
     if (study) { lastSlug.current = study.slug; document.title = `${study.name} case study | Suraj Kumar Sah`; return; }
     document.title = 'Suraj Kumar Sah | Full-stack software engineer';
-    // back from a case study: return to that project on the home page
+    // back from a case study: return to the work ring
     const back = lastSlug.current; lastSlug.current = null;
     if (back) {
-      requestAnimationFrame(() => { ScrollTrigger.refresh(); scrollToId(back, true); });
-      setTimeout(() => { ScrollTrigger.refresh(); scrollToId(back, true); }, 400);
+      requestAnimationFrame(() => { ScrollTrigger.refresh(); scrollToId('work', true); });
     }
   }, [study]);
-  const closeStudy = useCallback(() => { history.pushState(null, '', location.pathname + location.search); window.dispatchEvent(new HashChangeEvent('hashchange')); }, []);
+  const closeStudy = useCallback(() => {
+    const c = (window as unknown as { __curtainBack?: () => boolean }).__curtainBack;
+    if (c && c()) return;
+    history.pushState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  }, []);
   return (
     <>
       <Preloader onDone={onReady} />
-      <Nav onCmd={() => setCmd(c => c + 1)} forceSolid={!!study} />
+      <Nav onCmd={() => setCmd(c => c + 1)} onStudy={!!study} />
       {study ? (
         <main><CaseStudy project={study} onClose={closeStudy} /></main>
       ) : (
         <main>
-          <Hero ready={ready} />
+          <Hero />
+          <Band />
           <Work />
           <About />
           <Experience />
@@ -476,6 +457,7 @@ export default function App() {
       )}
       <Footer />
       <CommandMenu openSignal={cmd} />
+      <Curtain />
     </>
   );
 }

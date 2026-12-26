@@ -4,6 +4,12 @@ import { featured, profile } from '../data/content';
 type Item = { id: string; label: string; hint: string; group: string; run: () => void };
 
 function go(id: string) {
+  if (location.hash.startsWith('#/work/')) {
+    history.pushState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    setTimeout(() => go(id), 120);
+    return;
+  }
   const el = document.getElementById(id) ?? document.querySelector<HTMLElement>(`[data-slug="${id}"]`);
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
@@ -28,10 +34,10 @@ export default function CommandMenu({ openSignal }: { openSignal: number }) {
       setTimeout(() => setToast(''), 1800);
     };
     return [
-      ...['work', 'about', 'stack', 'journey', 'contact'].map(s => ({
+      ...['work', 'about', 'experience', 'contact'].map(s => ({
         id: `go-${s}`, group: 'Go to', label: s[0].toUpperCase() + s.slice(1), hint: 'Section', run: () => go(s)
       })),
-      ...featured.map(p => ({ id: `p-${p.slug}`, group: 'Projects', label: p.name, hint: p.kind, run: () => go(p.slug) })),
+      ...featured.map(p => ({ id: `p-${p.slug}`, group: 'Projects', label: p.name, hint: p.kind, run: () => { location.hash = `#/work/${p.slug}`; } })),
       ...featured.filter(p => p.live).map(p => ({ id: `l-${p.slug}`, group: 'Open live site', label: p.name, hint: new URL(p.live!).host, run: () => open(p.live!) })),
       { id: 'copy', group: 'Actions', label: 'Copy email address', hint: profile.email, run: copy },
       { id: 'resume', group: 'Actions', label: 'Open résumé', hint: 'PDF', run: () => open(profile.resume) },

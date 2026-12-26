@@ -35,6 +35,9 @@ export interface Project {
   source?: string;
   art: ArtKind;
   cover?: { src: string; ratio: number; alt: string };
+  /** Optional muted screen recording, played in place of the cover when it scrolls into view.
+   *  Files live in public/video/ (e.g. 'video/aasan.mp4'); webm is optional and preferred when present. */
+  video?: { mp4: string; webm?: string };
   /** Case-study page: the problem, then the decisions that shaped the build. */
   study: { problem: string; role: string; decisions: { title: string; body: string }[] };
 }
@@ -276,3 +279,50 @@ export const journey = [
 ];
 
 export const marquee = ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Three.js', 'Zustand', 'Playwright', 'Konva.js', 'Prisma'];
+
+/** Card colour for each project in the work ring, the curtain and its case study. */
+export const projectTheme: Record<string, { bg: string; fg: string }> = {
+  blushbook: { bg: '#f3efe7', fg: '#14110f' },
+  aasan: { bg: '#d7f25c', fg: '#14110f' },
+  ukalo: { bg: '#2a54ff', fg: '#ffffff' },
+  devguard: { bg: '#ffb8d1', fg: '#14110f' },
+  'agency-os': { bg: '#ff5b2e', fg: '#14110f' },
+  tendermero: { bg: '#ffffff', fg: '#14110f' }
+};
+
+/** GitHub contribution levels (0–4), one column per week from June 2026, read from the profile graph.
+ *  Shown when the live GitHub data can't be loaded. */
+export const contribFallback = {
+  from: '2026-06-01',
+  weeks: [[2,2,4,1,1,0,1],[0,0,2,3,1,0,0],[0,0,0,0,0,0,0],[0,0,2,2,2,1,0],[0,0,0,0,1,1,0],[0,0,1,1,0,0,1],[0,1,0,0,0,0,0],[1,0,0,1,1,1,1],[0,1,1,1,1,1,1],[1,1,2,1,1,1,1],[0,3,2,2,1,1,0],[0,1,0,0,0,1,1],[1,1,0,1,1,1,1],[1,1,1,1,3,2,1],[1,1,1,1,1,2,1],[2,1,1,1,0,0,0],[0,1,1,0,0,0,0],[0,0,1,2,1,1,1],[1,1,1,1,2,2,1],[1,1,1,1,2,1,1],[1,1,1,1,1,1,1],[0,1,0,0,1,2,1],[0,1,0,1,1,2,1],[1,1,1,4,2,1,1],[1,1,2,3,4,4,0],[1,1,1,1,1,1,1],[0,0,1,4,4,4,4],[2,2,1,2,1,2,2],[3,1,1,2,1,4,0]] as number[][]
+};
+
+/** The skills worth showing, each tied to the projects that prove it (taken from each project's stack). Full list lives in the résumé. */
+export type SkillGroup = 'frontend' | 'backend' | 'data' | 'testing' | 'shipping';
+export const skillGroups: { id: SkillGroup; label: string }[] = [
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'backend', label: 'Backend' },
+  { id: 'data', label: 'Data' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'shipping', label: 'AI & shipping' }
+];
+export const skills: { name: string; group: SkillGroup; usedIn?: string[] }[] = [
+  { name: 'React & TypeScript', group: 'frontend', usedIn: ['Agency OS', 'Aasan', 'BlushBook', 'DevGuard', 'TenderMero'] },
+  { name: 'Three.js & R3F', group: 'frontend', usedIn: ['Aasan'] },
+  { name: 'WebGL & GLSL', group: 'frontend', usedIn: ['Ukalo'] },
+  { name: 'Konva.js canvas', group: 'frontend', usedIn: ['BlushBook'] },
+  { name: 'Zustand', group: 'frontend', usedIn: ['Aasan', 'BlushBook'] },
+  { name: 'TanStack Query', group: 'frontend', usedIn: ['Agency OS'] },
+  { name: 'Node.js & Express', group: 'backend', usedIn: ['BlushBook', 'Agency OS', 'DevGuard', 'TenderMero'] },
+  { name: 'ESLint & AST analysis', group: 'backend', usedIn: ['DevGuard'] },
+  { name: 'Zod validation', group: 'backend', usedIn: ['DevGuard'] },
+  { name: 'JWT & RBAC', group: 'backend', usedIn: ['PrimeTrade'] },
+  { name: 'Postgres full-text search', group: 'data', usedIn: ['TenderMero'] },
+  { name: 'Prisma', group: 'data', usedIn: ['Agency OS'] },
+  { name: 'Playwright', group: 'testing' },
+  { name: 'Axe-core, WCAG 2.1', group: 'testing' },
+  { name: '300 DPI PDF pipeline', group: 'shipping', usedIn: ['BlushBook'] },
+  { name: 'Gemini API & Octokit', group: 'shipping', usedIn: ['DevGuard'] },
+  { name: 'Claude API & Firecrawl', group: 'shipping', usedIn: ['TenderMero'] },
+  { name: 'GitHub Actions CI', group: 'shipping' }
+];
