@@ -17,8 +17,10 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
  * so the text stays crisp and selectable while it falls, bounces and can be grabbed and thrown.
  * Page scrolling still works everywhere except on the objects themselves.
  */
-export default function PhysicsPit({ items, className = '', dropDelay = 0, children }: {
-  items: PitItem[]; className?: string; dropDelay?: number; children?: ReactNode;
+export default function PhysicsPit({ items, className = '', dropDelay = 0, waitForReveal = false, children }: {
+  items: PitItem[]; className?: string; dropDelay?: number;
+  /** hold the drop until the preloader lifts (it fires "sks:revealed") */
+  waitForReveal?: boolean; children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const els = useRef<(HTMLDivElement | null)[]>([]);
@@ -29,7 +31,7 @@ export default function PhysicsPit({ items, className = '', dropDelay = 0, child
     let engine: Matter.Engine | null = null;
     let bodies: Matter.Body[] = [];
     let walls: Matter.Body[] = [];
-    let raf = 0, running = false, built = false, visible = false;
+    let raf = 0, running = false, built = false, visible = false, pending = false;
     let W = 0, H = 0;
     let drag: { c: Matter.Constraint; id: number } | null = null;
 
@@ -158,8 +160,14 @@ export default function PhysicsPit({ items, className = '', dropDelay = 0, child
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) {
-        if (!built) {
-          (document.fonts?.ready ?? Promise.resolve()).then(() => {
+        if (!built && !pending) {
+          pending = true;
+          const revealed = !waitForReveal || (window as unknown as { __sksRevealed?: boolean }).__sksRevealed;
+          const ready = Promise.all([
+            document.fonts?.ready ?? Promise.resolve(),
+            revealed ? Promise.resolve() : new Promise<void>(res => window.addEventListener('sks:revealed', () => res(), { once: true }))
+          ]);
+          ready.then(() => {
             dropTimer = setTimeout(() => { build(); if (!reduceMotion()) start(); }, dropDelay);
           });
         } else if (!reduceMotion() || drag) start();
@@ -190,7 +198,7 @@ export default function PhysicsPit({ items, className = '', dropDelay = 0, child
       box.removeEventListener('click', onClick);
       if (engine) { Composite.clear(engine.world, false); Engine.clear(engine); }
     };
-  }, [items, dropDelay]);
+  }, [items, dropDelay, waitForReveal]);
 
   return (
     <div className={`pit ${className}`} ref={root}>

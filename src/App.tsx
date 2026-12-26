@@ -78,27 +78,41 @@ const SECTIONS = ['work', 'about', 'experience', 'contact'] as const;
 
 /* -------------------------------------------------------------- preloader */
 
+/** Five bars that hold for a second, then lift away centre-out (middle, then 2 and 4, then the outer two).
+ *  Rebuilt natively from the Framer "LoadScreen" interaction, so it needs no Framer runtime. */
 function Preloader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
+  const [gone, setGone] = useState(false);
   const [skip] = useState(() => {
-    try { return reduceMotion() || sessionStorage.getItem('sks-v4') === '1'; } catch { return false; }
+    try { return reduceMotion() || sessionStorage.getItem('sks-v5') === '1'; } catch { return false; }
   });
   useEffect(() => {
-    if (skip) { onDone(); return; }
-    try { sessionStorage.setItem('sks-v4', '1'); } catch { /* ignore */ }
+    const reveal = () => {
+      (window as unknown as { __sksRevealed?: boolean }).__sksRevealed = true;
+      window.dispatchEvent(new Event('sks:revealed'));
+      onDone();
+    };
+    if (skip) { reveal(); return; }
+    try { sessionStorage.setItem('sks-v5', '1'); } catch { /* ignore */ }
+    const el = root.current!;
     const n = { v: 0 };
     const tl = gsap.timeline();
+    // hold: count up while the bars stay down (1 s)
     tl.to(n, { v: 100, duration: 1, ease: 'power2.inOut', onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(n.v)); } })
-      .to(root.current!.querySelector('.pre-dot'), { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
-      // start the opening sequence while the preloader still covers the page, so nothing plays twice
-      .call(onDone, [], '+=0.05')
-      .to(root.current, { clipPath: 'inset(0 0 100% 0)', duration: 0.85, ease: 'expo.inOut' }, '>0.05');
+      .to(el.querySelector('.pre-dot'), { scale: 1, duration: 0.6, ease: 'back.out(2)' }, 0.4)
+      .to(el.querySelectorAll('.pre-name, .pre-num'), { opacity: 0, y: -24, duration: 0.35, ease: 'power2.in' }, 1)
+      // lift: CSS transitions carry the bars (see .pre.is-lifting in styles.css)
+      .call(() => el.classList.add('is-lifting'), [], 1.05)
+      // the bars only start moving visibly ~0.6 s in, so drop the hero letters then
+      .call(reveal, [], 1.65)
+      .call(() => setGone(true), [], 3.2);
     return () => { tl.kill(); };
   }, [skip, onDone]);
-  if (skip) return null;
+  if (skip || gone) return null;
   return (
     <div className="pre" ref={root} aria-hidden>
+      {[0, 1, 2, 3, 4].map(i => <span key={i} className={`pre-bar b${i}`} />)}
       <p className="pre-name">suraj<span className="pre-dot" /></p>
       <p className="pre-num"><span ref={num}>0</span></p>
     </div>
@@ -200,7 +214,7 @@ function Hero() {
   const time = useKathmanduTime();
   return (
     <section className="hero" id="top">
-      <PhysicsPit items={HERO_ITEMS} className="hero-pit" dropDelay={150}>
+      <PhysicsPit items={HERO_ITEMS} className="hero-pit" dropDelay={80} waitForReveal>
         <div className="hero-copy">
           <p className="hero-label"><span className="live-dot" />Suraj Kumar Sah, full-stack engineer in Lalitpur, Nepal. KTM {time}</p>
           <h1 className="hero-title">I build the hard parts.</h1>

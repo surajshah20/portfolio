@@ -259,16 +259,66 @@ ol {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: var(--cobalt);
-  color: var(--paper);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   padding: 28px 32px;
-  clip-path: inset(0 0 0 0);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.pre-bar {
+  position: absolute;
+  top: -20px;
+  bottom: 0;
+  width: 20%;
+  background: var(--orange);
+  border-left: 1px solid rgba(255, 255, 255, .2);
+  transform-origin: 50% 0;
+}
+
+.pre-bar.b0 {
+  left: 0;
+}
+
+.pre-bar.b1 {
+  left: 20%;
+}
+
+.pre-bar.b2 {
+  left: 40%;
+}
+
+.pre-bar.b3 {
+  left: 60%;
+}
+
+.pre-bar.b4 {
+  left: 80%;
+}
+
+/* lift centre-out on a slow-start, fast-finish curve: middle bar over 2 s, then 2 and 4, then the outer two */
+.pre.is-lifting .pre-bar {
+  transform: scaleY(.01);
+  transition: transform 1s cubic-bezier(1, 0, .56, 1);
+}
+
+.pre.is-lifting .pre-bar.b2 {
+  transition-duration: 2s;
+}
+
+.pre.is-lifting .pre-bar.b1,
+.pre.is-lifting .pre-bar.b3 {
+  transition-delay: .2s;
+}
+
+.pre.is-lifting .pre-bar.b0,
+.pre.is-lifting .pre-bar.b4 {
+  transition-delay: .4s;
 }
 
 .pre-name {
+  position: relative;
   font: 900 clamp(64px, 15vw, 240px)/.8 var(--display);
   letter-spacing: -.05em;
   display: flex;
@@ -280,11 +330,13 @@ ol {
   height: .2em;
   border-radius: 50%;
   background: var(--lime);
+  border: .025em solid var(--ink);
   margin: 0 0 .04em .06em;
   transform: scale(0);
 }
 
 .pre-num {
+  position: relative;
   font: 400 14px var(--mono);
 }
 
