@@ -438,10 +438,10 @@ ol {
 
 .cta {
   height: 48px;
-  padding: 0 7px 0 20px;
+  padding: 0 5px 0 20px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   border-radius: 999px;
   background: var(--ink);
   color: #fff;
@@ -449,22 +449,61 @@ ol {
   font-weight: 700;
   border: var(--bw) solid var(--ink);
   box-shadow: 0 4px 0 rgba(20, 17, 15, .45);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.cta b {
-  width: 32px;
-  height: 32px;
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(20, 17, 15, .45);
+}
+
+.cta:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.eyes {
+  display: flex;
+  gap: 3px;
+}
+
+.eye {
+  position: relative;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--lime);
-  color: var(--ink);
+  background: #fff;
   display: grid;
   place-items: center;
-  font-size: 13px;
-  transition: transform .5s var(--ease);
+  overflow: hidden;
 }
 
-.cta:hover b {
-  transform: rotate(45deg);
+.pupil {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  will-change: transform;
+}
+
+/* eyelid: an ink lid drops over the white and lifts again */
+.eye::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.is-blinking .eye::after {
+  animation: blink .22s ease-in-out;
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 .menu-btn {

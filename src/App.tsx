@@ -14,6 +14,7 @@ import portrait from './assets/hero-portrait.webp';
 import facePhoto from './assets/suraj-face.webp';
 import { archive, featured, journey, profile } from './data/content';
 import SkillsTile from './components/SkillsTile';
+import EyeButton from './components/EyeButton';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -171,7 +172,7 @@ function Nav({ onCmd, onStudy }: { onCmd: () => void; onStudy: boolean }) {
           ))}
           <button className="links-cmd" onClick={onCmd} aria-label="Open command menu (Control or Command plus K)">⌘K</button>
         </nav>
-        <a href="#contact" className="cta" onClick={go('contact')}>Let’s talk <b aria-hidden>↗</b></a>
+        <EyeButton href="#contact" className="cta" onClick={go('contact')}>Let’s talk</EyeButton>
         <button className="chip menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
       </header>
       <div className={`menu ${open ? 'is-open' : ''}`} id="menu" aria-hidden={!open}>
