@@ -88,6 +88,26 @@ export const projects: Project[] = [
     stack: 'WebGL, GLSL, JavaScript, Mapzen terrain tiles, SRTM / GMTED2010'
   },
   {
+    slug: 'basta',
+    name: 'Basta',
+    kind: 'Interactive school shop concept',
+    proof: 'Seven scenes, packed by hand',
+    summary: 'A school shop told as one evening. You name the bag, sharpen a pencil, fill the tin and cover the books. A concept, not a real shop.',
+    intro: 'An interactive concept: a school shop told as one evening. I built the seven scenes, the order logic, the animation and the tests.',
+    image: { src: '/images/basta.jpg', w: 1607, h: 860, alt: 'Basta: a blue canvas school bag hanging beneath the scene bar, with Not yet, School starts tomorrow, and the name and class picker', focus: '50% 0' },
+    live: { label: 'Open the live site', href: 'https://basta-pi.vercel.app/' },
+    source: 'https://github.com/surajshah20/basta',
+    problem: 'Buying school supplies usually means working down a list. Basta turns the order into something you pack yourself the night before school, so every action changes what ends up in the bag. It is a concept, not a real shop, and nothing is charged.',
+    stat: { value: '7 scenes', label: 'from an empty bag at 5:30 pm to the school bell at 7 am' },
+    parts: [
+      ['The basket is the product', 'There is no cart page. Things are dragged or tapped into a pencil tin and the total updates as they land. Class 1, 6 and 10 each get their own shelf, books and prices.'],
+      ['3D objects, no 3D engine', 'The objects were modelled and rendered in Blender, then delivered as images. The pencil turns through 24 frames on a canvas, and all the JavaScript comes to 36 KB gzipped.'],
+      ['Playable without a mouse', 'The whole evening can be finished with a keyboard, including the drag-and-drop tin and the hold-to-pack button. With reduced motion on, the long animations are skipped.'],
+      ['Tested from first scene to last', 'Playwright plays through the shop at four screen sizes, looking for overlaps, cut-off text and small buttons. axe-core checks each scene up to packing for accessibility problems and finds none.']
+    ],
+    stack: 'JavaScript, GSAP, Canvas, Vite, Blender, Playwright, axe-core'
+  },
+  {
     slug: 'agency-os',
     name: 'Agency OS',
     kind: 'Multi-tenant SaaS for marketing agencies',

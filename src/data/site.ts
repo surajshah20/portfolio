@@ -71,6 +71,7 @@ export const skills: SkillGroup[] = [
       ['Three.js and R3F', 'Aasan'],
       ['WebGL and GLSL', 'Ukalo'],
       ['Konva.js canvas', 'BlushBook'],
+      ['GSAP animation', 'Basta'],
       ['Zustand', 'Aasan, BlushBook'],
       ['TanStack Query', 'Agency OS']
     ]
@@ -97,7 +98,8 @@ export const skills: SkillGroup[] = [
       ['300 DPI PDF pipeline', 'BlushBook'],
       ['Gemini API and Octokit', 'DevGuard AI'],
       ['Claude API and Firecrawl', 'TenderMero'],
-      ['GitHub Actions CI', 'DevGuard AI']
+      ['GitHub Actions CI', 'DevGuard AI'],
+      ['Playwright and axe-core tests', 'Basta']
     ]
   }
 ];
