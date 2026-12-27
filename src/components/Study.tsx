@@ -6,7 +6,7 @@ const half = '(max-width: 700px) calc(100vw - 48px), 660px';
 
 const Picture = ({ image: i, sizes }: { image: StudyImage; sizes: string }) => (
   <figure>
-    <img src={i.src} srcSet={i.small ? `${i.small} 900w, ${i.src} ${i.w}w` : undefined} sizes={i.small ? sizes : undefined} alt={i.alt} width={i.w} height={i.h} loading="lazy" />
+    <img src={i.src} srcSet={i.small ? `${i.small} ${i.smallW ?? 900}w, ${i.src} ${i.w}w` : undefined} sizes={i.small ? sizes : undefined} alt={i.alt} width={i.w} height={i.h} loading="lazy" />
     {i.caption && <figcaption>{i.caption}</figcaption>}
   </figure>
 );

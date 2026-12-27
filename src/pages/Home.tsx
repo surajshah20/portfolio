@@ -10,7 +10,8 @@ import { jobs, site, skills } from '../data/site';
 
 const blushbook = findProject('blushbook')!;
 const aasan = findProject('aasan')!;
-const others = projects.filter(p => p !== blushbook && p !== aasan);
+const aangan = findProject('aangan')!;
+const others = projects.filter(p => p !== blushbook && p !== aasan && p !== aangan);
 
 const BlushBook = () => (
   <section id="work" className="wrap feature">
@@ -54,6 +55,26 @@ const Aasan = () => (
         </div>
       </div>
     </div>
+  </section>
+);
+
+const Aangan = () => (
+  <section className="wrap feature">
+    <div className="feature__text">
+      <h2>Aangan gives forty homes their own courtyard</h2>
+      <p>Every home in this 20-floor tower above Phewa Lake has an open courtyard with one tree, and takes that tree’s name. Turn the tower, shift the light from day to night, and click any floor to open it.</p>
+      <div className="feature__stat">
+        <strong>{aangan.stat.value}</strong>
+        <span>across <Stat text="20" to={20} /> floors, available to buy or rent</span>
+      </div>
+      <div className="links">
+        <a className="btn btn--blue" href={aangan.live.href}>{aangan.live.label}</a>
+        <Link className="link" to="/work/aangan/">Read the case study</Link>
+      </div>
+    </div>
+    <Link className="frame feature__pic" to="/work/aangan/" aria-label="Read the Aangan case study">
+      <Shot image={aangan.image} />
+    </Link>
   </section>
 );
 
@@ -122,6 +143,7 @@ export default function Home() {
         <Hero />
         <BlushBook />
         <Aasan />
+        <Aangan />
         <More />
         <About />
         <Experience />

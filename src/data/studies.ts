@@ -5,6 +5,7 @@
 export interface StudyImage {
   src: string;
   small: string | null;
+  smallW?: number;
   alt: string;
   w: number;
   h: number;
@@ -47,6 +48,51 @@ const phone = (path: string, caption: string): StudyPhone => ({
 });
 
 export const studies: Record<string, LongStudy> = {
+  aasan: {
+    cover: 'The screen of a cinema hall showing a snow mountain, seen from a seat in the stalls',
+    facts: [
+      ['Type', 'Self-initiated concept'],
+      ['Scope', 'Naming, identity, 3D, website, booking system'],
+      ['Built with', 'Blender, three.js, Node'],
+      ['Year', '2026']
+    ],
+    parts: [
+      [
+        'You choose from inside the room',
+        'A seat map is a sheet of small squares, and you find out what you bought when you sit down. In Aasan the hall itself is the map. Red seats are free, grey are taken, gold are yours. Tap a seat and you are in it, looking at the screen.',
+        [{ src: '/images/work/aasan/screen-hall.webp', small: '/images/work/aasan/screen-hall-1200.webp', smallW: 1200, alt: 'The empty hall: red seats, a balcony and oak slats cut like a ridge', w: 2400, h: 1350 }]
+      ],
+      [
+        'See what Rs 350 gets you',
+        'The front corner costs Rs 150 less than the stalls, and from here you can see why. Each of the 418 seats in the hall has its own true view.',
+        [{ src: '/images/work/aasan/screen-corner.webp', small: '/images/work/aasan/screen-corner-800.webp', smallW: 800, alt: 'The screen seen at a steep angle from the front corner seat', w: 1600, h: 900 }]
+      ],
+      [
+        'Cricket, with the valley behind',
+        'The second place is a cricket ground at Kirtipur with 17,592 seats. You pick a stand, walk in, then pick the seat. The hills come from open elevation data.',
+        [{ src: '/images/work/aasan/screen-day.webp', small: '/images/work/aasan/screen-day-1200.webp', smallW: 1200, alt: 'The cricket ground by day with the valley and the Himalaya behind', w: 2400, h: 1350 }]
+      ],
+      [
+        'Then the lights come on',
+        'The final starts at half past three and ends under the floodlights. One button shows any seat both ways.',
+        [{ src: '/images/work/aasan/screen-night.webp', small: '/images/work/aasan/screen-night-1200.webp', smallW: 1200, alt: 'The cricket ground at night from above, with the town lit round it', w: 2400, h: 1350 }]
+      ],
+      [
+        'Built to sell seats',
+        'Seats are held for ten minutes, and the database refuses to give one seat to two people. The ticket carries the view from your own seat, and its code opens the door once. The demo here takes no money and keeps bookings on your own device. The full version has a server and is written for eSewa and Khalti. That part has been tested against stand-ins, not with real merchant accounts.',
+        [{ src: '/images/work/aasan/screen-pay.webp', small: '/images/work/aasan/screen-pay-1080.webp', smallW: 1080, alt: 'Checkout: the view from the chosen seat, the price and a ten-minute countdown', w: 2160, h: 1350 }]
+      ]
+    ],
+    phones: [
+      { src: '/images/work/aasan/phone-hall.webp', caption: 'Choose seats', w: 780, h: 1688 },
+      { src: '/images/work/aasan/phone-seat.webp', caption: 'Look from the seat', w: 780, h: 1688 },
+      { src: '/images/work/aasan/phone-hold.webp', caption: 'Seats held', w: 780, h: 1688 },
+      { src: '/images/work/aasan/phone-ticket.webp', caption: 'Ticket', w: 780, h: 1688 }
+    ],
+    band: ['#000000', '#FFFFFF'],
+    note: 'Self-initiated concept by RASH Studio. The films, the hall, the stands and the match are made up, and nothing is for sale. Terrain: Mapzen terrain tiles on AWS, from SRTM and other public data. Some props: Poly Haven (CC0).'
+  },
+
   basta: {
     cover: 'A blue canvas school bag on a hook, between the giant letters of the word Basta',
     facts: [['Type', 'Self-initiated concept'], ['What I did', 'Build, order logic, animation, tests'], ['Built with', 'JavaScript, GSAP, Canvas, Blender'], ['Year', '2026']],

@@ -60,13 +60,25 @@ export const projects: Project[] = [
     source: 'https://github.com/surajshah20/aasan',
     problem: 'When you book a seat at a stadium or cinema, you usually can’t tell what you’ll see from it. Aasan shows the real view from every seat in a 3D model of the venue, and it has to run smoothly on the mid-range phones most people in Nepal use.',
     stat: { value: '15,000+', label: 'instanced seats rendered at 60 FPS' },
-    parts: [
-      ['Digital twins of real venues', 'TU Cricket Ground and QFX auditoriums are modelled in 3D, and the camera moves to each seat’s eye position so the preview matches the real view.'],
-      ['From 904 draw calls to 175', 'Geometry batching, seat level-of-detail, raycast gating and an adaptive pixel-ratio regulator keep 15,000+ instanced seats at 60 FPS.'],
-      ['No leaks across venue switches', 'Rendering happens only on demand, and memory stays flat across 10 venue switches in a row.'],
-      ['A booking flow built for Nepal', 'Five-minute seat holds, simulated eSewa, Khalti, Fonepay and IME Pay checkout, tickets in Devanagari, an English and Nepali interface, and a 2D fallback for low-end devices.']
-    ],
     stack: 'React 18, TypeScript, Three.js, React Three Fiber, Zustand, Tailwind CSS, jsPDF'
+  },
+  {
+    slug: 'aangan',
+    name: 'Aangan',
+    kind: 'Interactive 3D residential tower concept',
+    proof: 'Forty homes, each with a courtyard',
+    summary: 'Every home in a 20-floor tower above Phewa Lake has an open courtyard with one tree. Filter to buy or rent, change the light from day to night, and open any floor.',
+    intro: 'Every home in this tower above Phewa Lake has an open courtyard with one tree, and takes that tree’s name. Buy one or rent one.',
+    image: { src: '/images/aangan.jpg', w: 2000, h: 1250, alt: 'Aangan: a 20-floor residential tower above Phewa Lake with floor picker, buy/rent filters, and day-to-night light slider', focus: '50% 0' },
+    live: { label: 'Open the live site', href: 'https://aangan-two-iota.vercel.app/' },
+    problem: 'Apartment listings usually show flat floor plans and numbers without giving a sense of the building, the light or the view. Aangan puts all forty homes in one interactive tower above Phewa Lake where you can turn the building, change the time of day, and click any floor to open it.',
+    stat: { value: '40 homes', label: 'across 20 floors, each with an open courtyard and one tree' },
+    parts: [
+      ['Explore by floor, buy or rent', 'Filter the tower between All, Buy, Rent and Either, with taken units marked clearly on the 20-floor index.'],
+      ['Day, dusk and night lighting', 'A continuous slider shifts the scene lighting from bright day to dusk and night.'],
+      ['A courtyard for every home', 'Each apartment keeps an open courtyard with its own tree and takes that tree’s name.']
+    ],
+    stack: 'Three.js, React, TypeScript, Vite'
   },
   {
     slug: 'ukalo',
