@@ -93,6 +93,56 @@ export const studies: Record<string, LongStudy> = {
     note: 'Self-initiated concept by RASH Studio. The films, the hall, the stands and the match are made up, and nothing is for sale. Terrain: Mapzen terrain tiles on AWS, from SRTM and other public data. Some props: Poly Haven (CC0).'
   },
 
+  aangan: {
+    cover: 'The Aangan tower at dusk, lit from inside, with dark hills and the Himalaya behind',
+    facts: [
+      ['Type', 'Self-initiated concept'],
+      ['Scope', 'Naming, identity, architecture, 3D, website'],
+      ['Built with', 'Blender, WebGL, JavaScript'],
+      ['Year', '2026']
+    ],
+    parts: [
+      [
+        'City flats lose the courtyard',
+        'An aangan is the open courtyard of a Nepali house, where grain dries, children play and the family sits in the sun. We designed a tower that gives every home one, twenty floors up. The website sells the homes, to buy or to rent. It starts with the building itself: drag to walk round it, by day, at dusk or at night.',
+        [{ src: '/images/work/aangan/screen-tower.webp', small: '/images/work/aangan/screen-tower-1440.webp', smallW: 1440, alt: 'Website: the tower by day with a panel of all forty homes', w: 2880, h: 1800 }]
+      ],
+      [
+        'Forty homes, forty trees',
+        'Each home is named after the Nepali tree that would grow in its courtyard: Champa, Kafal, Lapsi, Laliguras. A name is easier to go back to than a flat number. Point at any floor and the home names itself, with its price.',
+        [{ src: '/images/work/aangan/screen-dusk.webp', small: '/images/work/aangan/screen-dusk-1440.webp', smallW: 1440, alt: 'Website: the tower at dusk with one home picked out by name and price', w: 2880, h: 1800 }]
+      ],
+      [
+        'A drone takes you to your floor',
+        'Choose a floor and the camera flies in, level with it. The floors above lift off and you look down into both homes, furnished, with the forest far below. A card gives the plan, size, price and which way the rooms face. For homes that can be bought or rented, the site asks how long you will stay and compares the two costs.',
+        [{ src: '/images/work/aangan/screen-floor.webp', small: '/images/work/aangan/screen-floor-1440.webp', smallW: 1440, alt: 'Website: one floor open from above beside a card with plan, price and a buy or rent comparison', w: 2880, h: 1800 }]
+      ],
+      [
+        'Walk in and look round',
+        'There are eight places to stand, each a full picture all the way round you. Arrows lead from room to room and a small plan shows where you are looking.',
+        [{ src: '/images/work/aangan/screen-living.webp', small: '/images/work/aangan/screen-living-1440.webp', smallW: 1440, alt: 'Website: standing in the living room by day', w: 2880, h: 1800 }]
+      ],
+      [
+        'See it when the lamps are on',
+        'The same slider that lights the tower lights the rooms. Most people come home after dark, so the evening matters as much as the view.',
+        [{ src: '/images/work/aangan/screen-evening.webp', small: '/images/work/aangan/screen-evening-1440.webp', smallW: 1440, alt: 'Website: the bedroom at dusk with its lamps on and the lake outside', w: 2880, h: 1800 }]
+      ],
+      [
+        'The building is invented. The hill is real.',
+        'The hills, Phewa Lake and the mountains are shaped from open elevation data for the slope south of the lake in Pokhara. The forest and the town houses are ours, placed on that ground.',
+        [{ src: '/images/work/aangan/screen-courtyard.webp', small: '/images/work/aangan/screen-courtyard-1440.webp', smallW: 1440, alt: 'Website: the courtyard with its tree and the mountains beyond', w: 2880, h: 1800 }]
+      ]
+    ],
+    phones: [
+      { src: '/images/work/aangan/phone-tower.webp', caption: 'Turn the tower', w: 1170, h: 2532 },
+      { src: '/images/work/aangan/phone-home.webp', caption: 'Open a floor', w: 1170, h: 2532 },
+      { src: '/images/work/aangan/phone-room.webp', caption: 'Walk in', w: 1170, h: 2532 },
+      { src: '/images/work/aangan/phone-visit.webp', caption: 'Plan a visit', w: 1170, h: 2532 }
+    ],
+    band: ['#1D2A20', '#F4EFE4'],
+    note: 'Self-initiated concept by RASH Studio. The building, homes, prices and availability are invented, and nothing is for sale. Elevation data: Terrain Tiles, from SRTM and other public sources. Some furniture, plants and textures are from Poly Haven (CC0).'
+  },
+
   basta: {
     cover: 'A blue canvas school bag on a hook, between the giant letters of the word Basta',
     facts: [['Type', 'Self-initiated concept'], ['What I did', 'Build, order logic, animation, tests'], ['Built with', 'JavaScript, GSAP, Canvas, Blender'], ['Year', '2026']],

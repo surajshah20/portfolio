@@ -67,18 +67,13 @@ export const projects: Project[] = [
     name: 'Aangan',
     kind: 'Interactive 3D residential tower concept',
     proof: 'Forty homes, each with a courtyard',
-    summary: 'Every home in a 20-floor tower above Phewa Lake has an open courtyard with one tree. Filter to buy or rent, change the light from day to night, and open any floor.',
-    intro: 'Every home in this tower above Phewa Lake has an open courtyard with one tree, and takes that tree’s name. Buy one or rent one.',
+    summary: 'Forty homes above Phewa Lake, each with its own courtyard, to buy or rent.',
+    intro: 'A concept website for a tower of forty homes in Pokhara. Turn the tower, fly to a floor and walk through the rooms.',
     image: { src: '/images/aangan.jpg', w: 2000, h: 1250, alt: 'Aangan: a 20-floor residential tower above Phewa Lake with floor picker, buy/rent filters, and day-to-night light slider', focus: '50% 0' },
     live: { label: 'Open the live site', href: 'https://aangan-two-iota.vercel.app/' },
-    problem: 'Apartment listings usually show flat floor plans and numbers without giving a sense of the building, the light or the view. Aangan puts all forty homes in one interactive tower above Phewa Lake where you can turn the building, change the time of day, and click any floor to open it.',
+    problem: 'An aangan is the open courtyard of a Nepali house, where grain dries, children play and the family sits in the sun. Apartment listings lose that courtyard and show flat floor plans instead. Aangan puts all forty homes in one tower twenty floors above Phewa Lake so you can turn the building, fly to a floor, and walk through the rooms.',
     stat: { value: '40 homes', label: 'across 20 floors, each with an open courtyard and one tree' },
-    parts: [
-      ['Explore by floor, buy or rent', 'Filter the tower between All, Buy, Rent and Either, with taken units marked clearly on the 20-floor index.'],
-      ['Day, dusk and night lighting', 'A continuous slider shifts the scene lighting from bright day to dusk and night.'],
-      ['A courtyard for every home', 'Each apartment keeps an open courtyard with its own tree and takes that tree’s name.']
-    ],
-    stack: 'Three.js, React, TypeScript, Vite'
+    stack: 'Blender, WebGL, JavaScript'
   },
   {
     slug: 'ukalo',
