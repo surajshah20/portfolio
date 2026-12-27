@@ -52,15 +52,16 @@ export const projects: Project[] = [
   {
     slug: 'aasan',
     name: 'Aasan',
-    kind: '3D stadium and cinema ticketing',
-    proof: '15,000+ seats at 60 FPS',
-    intro: 'See the real view from your seat before you book it. I built the 3D scenes and the booking flow, and did the performance work.',
+    kind: '3D cinema and cricket seat booking concept',
+    proof: 'View from your seat before you book',
+    summary: 'Look from your seat before you book it, in a cinema hall or a cricket ground.',
+    intro: 'See the view from your seat before you book it. A RASH Studio concept with a 3D hall and cricket ground and a working booking system.',
     image: { src: '/images/aasan-home.jpg', w: 1912, h: 922, alt: 'Aasan: 3D cinema auditorium seating view for Himal Pari showing Front, Stalls, Club and Balcony sections', focus: '50% 0' },
     live: { label: 'Open the live site', href: 'https://aasan.vercel.app/' },
     source: 'https://github.com/surajshah20/aasan',
-    problem: 'When you book a seat at a stadium or cinema, you usually can’t tell what you’ll see from it. Aasan shows the real view from every seat in a 3D model of the venue, and it has to run smoothly on the mid-range phones most people in Nepal use.',
-    stat: { value: '15,000+', label: 'instanced seats rendered at 60 FPS' },
-    stack: 'React 18, TypeScript, Three.js, React Three Fiber, Zustand, Tailwind CSS, jsPDF'
+    problem: 'A seat map is a sheet of small squares, and you find out what you bought when you sit down. Aasan lets you look from the seat first, and it holds that seat so nobody else can take it while you pay.',
+    stat: { value: '17,592', label: 'seats in the cricket ground, plus 418 in the cinema hall' },
+    stack: 'JavaScript, Three.js, Node.js, PostgreSQL, SQLite, Blender, Vite'
   },
   {
     slug: 'aangan',

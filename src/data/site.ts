@@ -68,11 +68,11 @@ export const skills: SkillGroup[] = [
     name: 'Frontend',
     items: [
       ['React and TypeScript', 'Agency OS and 4 more'],
-      ['Three.js and R3F', 'Aasan'],
+      ['Three.js', 'Aasan'],
       ['WebGL and GLSL', 'Ukalo'],
       ['Konva.js canvas', 'BlushBook'],
       ['GSAP animation', 'Basta'],
-      ['Zustand', 'Aasan, BlushBook'],
+      ['Zustand', 'BlushBook'],
       ['TanStack Query', 'Agency OS']
     ]
   },

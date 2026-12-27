@@ -38,15 +38,15 @@ const Aasan = () => (
     <div className="wrap">
       <div className="split split--end">
         <h2>Aasan shows the view from your seat before you book it</h2>
-        <p className="aasan__intro">A 3D model of the TU Cricket Ground and QFX auditoriums, built to stay smooth on mid-range phones.</p>
+        <p className="aasan__intro">A concept with a cinema hall and a cricket ground built in 3D, and a booking system behind them.</p>
       </div>
       <a className="aasan__view" href={aasan.live.href} aria-label="Open Aasan">
         <img src="/images/aasan-home.jpg" alt="Aasan: 3D cinema auditorium seating view for Himal Pari showing Front, Stalls, Club and Balcony sections" width={1912} height={922} loading="lazy" />
       </a>
       <div className="aasan__foot">
         <dl>
-          <div><dt>seats rendered at 60 FPS</dt><dd><Stat text="15,000+" to={15000} separator="," suffix="+" /></dd></div>
-          <div><dt>draw calls, down from 904</dt><dd><Stat text="175" from={175} to={904} direction="down" /></dd></div>
+          <div><dt>seats in the cricket ground</dt><dd><Stat text="17,592" to={17592} separator="," /></dd></div>
+          <div><dt>seats in the cinema hall</dt><dd><Stat text="418" to={418} /></dd></div>
         </dl>
         <div className="links">
           <a className="btn btn--white" href={aasan.live.href}>Open the 3D version</a>
