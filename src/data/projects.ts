@@ -76,7 +76,8 @@ export const projects: Project[] = [
     summary: 'A trek-booking concept that starts with altitude. The contour map is measured elevation, drawn live in WebGL. Design by Sagar Shah.',
     intro: 'A RASH Studio concept that starts with altitude. I built the WebGL map, the itinerary checks and the booking flow. Naming, identity and art direction by Sagar Shah.',
     image: { src: '/images/ukalo.webp', w: 1295, h: 726, alt: 'Ukalo: a height ruler beside a contour map of the Khumbu valley', focus: '0 0' },
-    live: { label: 'Open the live site', href: 'https://rashstudio.in/concepts/ukalo/' },
+    live: { label: 'Open the live site', href: 'https://ukalo-pi.vercel.app/' },
+    source: 'https://github.com/surajshah20/ukalo',
     problem: 'Trek sites sell the photograph, but how high you sleep decides how many days you need, which months work and how your body copes. Ukalo makes height the first question: pick an altitude and see which treks reach it.',
     stat: { value: '500 m', label: 'nightly climb limit, enforced by an automatic itinerary check' },
     parts: [
