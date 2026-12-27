@@ -18,18 +18,8 @@ export interface Project {
   source?: string;
   problem: string;
   stat: { value: string; label: string };
-  parts: [title: string, text: string][];
+  parts?: [title: string, text: string][];
   stack: string;
-}
-
-export interface CardOnlyProject {
-  slug: string;
-  name: string;
-  proof: string;
-  summary: string;
-  image: ProjectImage;
-  live: { href: string };
-  source?: string;
 }
 
 export interface SmallerProject {
@@ -90,12 +80,6 @@ export const projects: Project[] = [
     source: 'https://github.com/surajshah20/ukalo',
     problem: 'Trek sites sell the photograph, but how high you sleep decides how many days you need, which months work and how your body copes. Ukalo makes height the first question: pick an altitude and see which treks reach it.',
     stat: { value: '500 m', label: 'nightly climb limit, enforced by an automatic itinerary check' },
-    parts: [
-      ['A real map, drawn live', 'The terrain is measured elevation, not a picture. WebGL draws the contours, shading and colour in real time, so the “flood” can stop at any height the ruler points to.'],
-      ['Paced by a rule, not a brochure', 'Every itinerary keeps to the usual altitude advice of at most 500 m higher per night above 3,000 m, with rest days. A check fails automatically if an edit breaks that limit.'],
-      ['Photos that follow the reader', 'Choosing a trek swaps the opening photograph, and reading down the day-by-day plan swaps it again for that day. Days without a good photo go without one.'],
-      ['Rooms that get simpler as you climb', 'Each night is a small floor plan hung at its own height. Choosing Comfort shows private bathrooms only in villages where trekking guides report them.']
-    ],
     stack: 'WebGL, GLSL, JavaScript, Mapzen terrain tiles, SRTM / GMTED2010'
   },
   {
@@ -110,12 +94,6 @@ export const projects: Project[] = [
     source: 'https://github.com/surajshah20/basta',
     problem: 'Buying school supplies usually means working down a list. Basta turns the order into something you pack yourself the night before school, so every action changes what ends up in the bag. It is a concept, not a real shop, and nothing is charged.',
     stat: { value: '7 scenes', label: 'from an empty bag at 5:30 pm to the school bell at 7 am' },
-    parts: [
-      ['The basket is the product', 'There is no cart page. Things are dragged or tapped into a pencil tin and the total updates as they land. Class 1, 6 and 10 each get their own shelf, books and prices.'],
-      ['3D objects, no 3D engine', 'The objects were modelled and rendered in Blender, then delivered as images. The pencil turns through 24 frames on a canvas, and all the JavaScript comes to 36 KB gzipped.'],
-      ['Playable without a mouse', 'The whole evening can be finished with a keyboard, including the drag-and-drop tin and the hold-to-pack button. With reduced motion on, the long animations are skipped.'],
-      ['Tested from first scene to last', 'Playwright plays through the shop at four screen sizes, looking for overlaps, cut-off text and small buttons. axe-core checks each scene up to packing for accessibility problems and finds none.']
-    ],
     stack: 'JavaScript, GSAP, Canvas, Vite, Blender, Playwright, axe-core'
   },
   {
@@ -176,19 +154,20 @@ export const projects: Project[] = [
       ['Filters that match how buyers think', 'Notices can be filtered by sector and status in a React 18 front end on a Node.js and Express API.']
     ],
     stack: 'React 18, Node.js, Express, PostgreSQL, Firecrawl, Claude API'
-  }
-];
-
-// Shown as a picture card, but without a case study page yet.
-export const cardOnly: CardOnlyProject[] = [
+  },
   {
     slug: 'manzil',
     name: 'Manzil',
+    kind: 'Product site with a stack builder',
     proof: 'Stack, reorder and paint your own',
     summary: 'A product site for a lunch carrier that comes apart as you scroll. A concept, not for sale. Design by Sagar Shah.',
+    intro: 'A product site for a lunch carrier that doesn’t exist. I built the site, the scroll animation and the stack builder. Design by Sagar Shah.',
     image: { src: '/images/manzil.webp', w: 1360, h: 765, alt: 'Manzil: a four-storey enamelled lunch carrier in window light', focus: '50% 50%' },
-    live: { href: 'https://manzil-beryl.vercel.app/' },
-    source: 'https://github.com/surajshah20/manzil'
+    live: { label: 'Open the live site', href: 'https://manzil-beryl.vercel.app/' },
+    source: 'https://github.com/surajshah20/manzil',
+    problem: 'Product sites for lunch boxes show one object in a few fixed colours. Manzil lets you take the product apart and build your own, without making people load a 3D engine to do it.',
+    stat: { value: '55,944', label: 'different stacks you can build, from 21 rendered parts' },
+    stack: 'React, Vite, GSAP ScrollTrigger, Motion, Blender, Playwright, axe-core'
   }
 ];
 

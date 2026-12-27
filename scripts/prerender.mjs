@@ -25,7 +25,7 @@ const page = url => {
     '<meta property="og:type" content="website" />',
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
-    `<meta property="og:image" content="${site.url}/og.jpg" />`,
+    `<meta property="og:image" content="${site.url}${m.image || '/og.jpg'}" />`,
     '<meta name="twitter:card" content="summary_large_image" />'
   ];
   if (m.path) head.push(`<link rel="canonical" href="${site.url}${m.path}" />`, `<meta property="og:url" content="${site.url}${m.path}" />`);

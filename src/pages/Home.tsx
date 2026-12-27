@@ -5,7 +5,7 @@ import ProjectCard from '../components/ProjectCard';
 import Shot from '../components/Shot';
 import Stat from '../components/Stat';
 import Contact from '../components/Contact';
-import { cardOnly, findProject, projects, smallerProjects } from '../data/projects';
+import { findProject, projects, smallerProjects } from '../data/projects';
 import { jobs, site, skills } from '../data/site';
 
 const blushbook = findProject('blushbook')!;
@@ -62,7 +62,6 @@ const More = () => (
     <h2>More projects</h2>
     <ul className="cards">
       {others.map(p => <ProjectCard key={p.slug} project={p} />)}
-      {cardOnly.map(p => <ProjectCard key={p.slug} project={p} study={false} />)}
     </ul>
     <h3 className="smaller__title">Smaller builds</h3>
     <ul className="list">
