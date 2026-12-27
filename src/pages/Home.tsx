@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
-import WorkRow from '../components/WorkRow';
-import SeatPicker from '../components/SeatPicker';
+import ProjectCard from '../components/ProjectCard';
 import Shot from '../components/Shot';
 import Stat from '../components/Stat';
 import Contact from '../components/Contact';
-import { findProject, projects, smallerProjects } from '../data/projects';
+import { cardOnly, findProject, projects, smallerProjects } from '../data/projects';
 import { jobs, site, skills } from '../data/site';
 
 const blushbook = findProject('blushbook')!;
@@ -14,7 +13,7 @@ const aasan = findProject('aasan')!;
 const others = projects.filter(p => p !== blushbook && p !== aasan);
 
 const BlushBook = () => (
-  <section className="wrap feature">
+  <section id="work" className="wrap feature">
     <div className="feature__text">
       <h2>BlushBook prints books people pay for</h2>
       <p>Customers lay out a photobook in the browser and receive it printed. I built all of it alone: the canvas editor, the 300 DPI print pipeline, the API and the deployment.</p>
@@ -23,8 +22,8 @@ const BlushBook = () => (
         <span>in sales, from <Stat text="55+" to={55} suffix="+" /> printed books delivered across Nepal</span>
       </div>
       <div className="links">
+        <a className="btn btn--blue" href={blushbook.live.href}>{blushbook.live.label}</a>
         <Link className="link" to="/work/blushbook/">Read the case study</Link>
-        <a className="link" href={blushbook.live.href}>{blushbook.live.label}</a>
       </div>
     </div>
     <Link className="frame feature__pic" to="/work/blushbook/" aria-label="Read the BlushBook case study">
@@ -38,14 +37,11 @@ const Aasan = () => (
     <div className="wrap">
       <div className="split split--end">
         <h2>Aasan shows the view from your seat before you book it</h2>
-        <p className="aasan__intro">A 3D model of the TU Cricket Ground and QFX auditoriums, built to stay smooth on mid-range phones. Try the 2D sketch, then open the real one.</p>
+        <p className="aasan__intro">A 3D model of the TU Cricket Ground and QFX auditoriums, built to stay smooth on mid-range phones.</p>
       </div>
-      <div className="aasan__panels">
-        <SeatPicker />
-        <a className="aasan__view" href={aasan.live.href} aria-label="Open Aasan">
-          <img src={aasan.image.src} alt={aasan.image.alt} width={aasan.image.w} height={aasan.image.h} loading="lazy" />
-        </a>
-      </div>
+      <a className="aasan__view" href={aasan.live.href} aria-label="Open Aasan">
+        <img src="/images/aasan-home.webp" alt="Aasan homepage: the view across the TU Cricket Ground from a front-row seat" width={2160} height={1035} loading="lazy" />
+      </a>
       <div className="aasan__foot">
         <dl>
           <div><dt>seats rendered at 60 FPS</dt><dd><Stat text="15,000+" to={15000} separator="," suffix="+" /></dd></div>
@@ -54,7 +50,7 @@ const Aasan = () => (
         <div className="links">
           <a className="btn btn--white" href={aasan.live.href}>Open the 3D version</a>
           <Link className="link" to="/work/aasan/">Case study</Link>
-          <a className="link" href={aasan.source}>Source</a>
+          <a className="link" href={aasan.source}>Code</a>
         </div>
       </div>
     </div>
@@ -64,23 +60,20 @@ const Aasan = () => (
 const More = () => (
   <section className="wrap section">
     <h2>More projects</h2>
+    <ul className="cards">
+      {others.map(p => <ProjectCard key={p.slug} project={p} />)}
+      {cardOnly.map(p => <ProjectCard key={p.slug} project={p} study={false} />)}
+    </ul>
+    <h3 className="smaller__title">Smaller builds</h3>
     <ul className="list">
-      {others.map(p => (
-        <li key={p.slug} className="more">
-          <h3>{p.name}</h3>
-          <p>{p.summary}</p>
-          <div className="links">
-            <Link className="link" to={`/work/${p.slug}/`}>Case study</Link>
-            <a className="link" href={p.live.href}>Live site</a>
-            {p.source && <a className="link" href={p.source}>Source</a>}
-          </div>
-        </li>
-      ))}
       {smallerProjects.map(p => (
         <li key={p.name} className="more">
-          <h3>{p.name}</h3>
+          <h4>{p.name}</h4>
           <p>{p.summary}</p>
-          <div className="links">{p.live ? <a className="link" href={p.live}>Live site</a> : <span>{p.year}</span>}</div>
+          <div className="more__acts">
+            {p.live && <a className="btn btn--line btn--small" href={p.live} aria-label={`${p.name} live site`}>Live site</a>}
+            {p.source && <a className="btn btn--line btn--small" href={p.source} aria-label={`${p.name} code on GitHub`}>Code</a>}
+          </div>
         </li>
       ))}
     </ul>
@@ -128,7 +121,6 @@ export default function Home() {
       <Header tone="blue" label={site.role} />
       <main>
         <Hero />
-        <WorkRow />
         <BlushBook />
         <Aasan />
         <More />

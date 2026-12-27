@@ -22,14 +22,24 @@ export interface Project {
   stack: string;
 }
 
+export interface CardOnlyProject {
+  slug: string;
+  name: string;
+  proof: string;
+  summary: string;
+  image: ProjectImage;
+  live: { href: string };
+  source?: string;
+}
+
 export interface SmallerProject {
   name: string;
   summary: string;
   live?: string;
-  year?: number;
+  source?: string;
 }
 
-// This order is used by the moving row and by "Next" on the case studies.
+// This order is used by the project cards and by "Next" on the case studies.
 export const projects: Project[] = [
   {
     slug: 'blushbook',
@@ -169,13 +179,25 @@ export const projects: Project[] = [
   }
 ];
 
+// Shown as a picture card, but without a case study page yet.
+export const cardOnly: CardOnlyProject[] = [
+  {
+    slug: 'manzil',
+    name: 'Manzil',
+    proof: 'Stack, reorder and paint your own',
+    summary: 'A product site for a lunch carrier that comes apart as you scroll. A concept, not for sale. Design by Sagar Shah.',
+    image: { src: '/images/manzil.webp', w: 1360, h: 765, alt: 'Manzil: a four-storey enamelled lunch carrier in window light', focus: '50% 50%' },
+    live: { href: 'https://manzil-beryl.vercel.app/' },
+    source: 'https://github.com/surajshah20/manzil'
+  }
+];
+
 export const smallerProjects: SmallerProject[] = [
-  { name: 'Jal', summary: 'Paper mill concept site in hand-written WebGL. Design by Sagar Shah.', live: 'https://rashstudio.in/concepts/jal/' },
-  { name: 'Manzil', summary: 'Lunch carrier concept site driven by a 3D model with real dimensions. Design by Sagar Shah.', live: 'https://rashstudio.in/concepts/manzil/' },
-  { name: 'ExploreHimalaya', summary: 'Trekking booking platform in React, Node.js and Express.', year: 2026 },
-  { name: 'AI-Solutions', summary: 'Startup platform and CMS, my degree capstone. Verified by 58 black-box tests.', year: 2026 },
-  { name: 'PrimeTrade', summary: 'Trading dashboard with JWT and role-based access.', year: 2025 },
-  { name: 'Ledger', summary: 'Finance analytics dashboard in vanilla JS with no framework.', year: 2025 }
+  { name: 'ExploreHimalaya', summary: 'Trekking booking platform in React, Node.js and Express.', live: 'https://explorehimalaya.vercel.app', source: 'https://github.com/surajshah20/explorehimalaya' },
+  { name: 'AI-Solutions', summary: 'Startup platform and CMS, my degree capstone. Verified by 58 black-box tests.', source: 'https://github.com/surajshah20/ai-solutions' },
+  { name: 'PrimeTrade', summary: 'Trading dashboard with JWT and role-based access.', source: 'https://github.com/surajshah20/primetrade-backend' },
+  { name: 'Ledger', summary: 'Finance analytics dashboard in vanilla JS with no framework.', live: 'https://finance-dashboardui.netlify.app/', source: 'https://github.com/surajshah20/finance-dashboard' },
+  { name: 'Jal', summary: 'Paper mill concept site in hand-written WebGL. Design by Sagar Shah.', live: 'https://rashstudio.in/concepts/jal/' }
 ];
 
 export const findProject = (slug?: string): Project | undefined => projects.find(p => p.slug === slug);

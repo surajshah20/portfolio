@@ -44,10 +44,13 @@ export default function Hero() {
         I build the hard parts of web products. <span>3D seat maps, print pipelines and multi-tenant SaaS, from Lalitpur, Nepal.</span>
       </p>
       <div className="hero__act">
-        <Magnet padding={48} magnetStrength={5}>
-          <a className="btn hero__talk" href="#contact">Let’s talk</a>
-        </Magnet>
-        <a className="hero__cv" href={site.resume}>Read my résumé</a>
+        <p className="hero__open">Open to full-time roles</p>
+        <div className="hero__btns">
+          <Magnet padding={24} magnetStrength={5}>
+            <a className="btn hero__talk" href="#contact">Let’s talk</a>
+          </Magnet>
+          <a className="btn hero__cv" href={site.resume}>Résumé</a>
+        </div>
       </div>
     </div>
   );

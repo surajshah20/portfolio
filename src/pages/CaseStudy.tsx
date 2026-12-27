@@ -20,7 +20,7 @@ export default function CaseStudy() {
             <p>{project.intro}</p>
             <div className="links">
               <a className="btn btn--blue" href={project.live.href}>{project.live.label}</a>
-              {project.source && <a className="link" href={project.source}>Source</a>}
+              {project.source && <a className="link" href={project.source}>Code</a>}
             </div>
           </div>
         </div>
