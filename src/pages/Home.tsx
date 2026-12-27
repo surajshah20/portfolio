@@ -40,7 +40,7 @@ const Aasan = () => (
         <p className="aasan__intro">A 3D model of the TU Cricket Ground and QFX auditoriums, built to stay smooth on mid-range phones.</p>
       </div>
       <a className="aasan__view" href={aasan.live.href} aria-label="Open Aasan">
-        <img src="/images/aasan-home.webp" alt="Aasan homepage: the view across the TU Cricket Ground from a front-row seat" width={2160} height={1035} loading="lazy" />
+        <img src="/images/aasan-home.jpg" alt="Aasan: 3D cinema auditorium seating view for Himal Pari showing Front, Stalls, Club and Balcony sections" width={1912} height={922} loading="lazy" />
       </a>
       <div className="aasan__foot">
         <dl>

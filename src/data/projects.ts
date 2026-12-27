@@ -55,7 +55,7 @@ export const projects: Project[] = [
     kind: '3D stadium and cinema ticketing',
     proof: '15,000+ seats at 60 FPS',
     intro: 'See the real view from your seat before you book it. I built the 3D scenes and the booking flow, and did the performance work.',
-    image: { src: '/images/aasan.webp', w: 1600, h: 772, alt: 'Aasan: the view from a pavilion seat at TU International Cricket Ground', focus: '50% 0' },
+    image: { src: '/images/aasan-home.jpg', w: 1912, h: 922, alt: 'Aasan: 3D cinema auditorium seating view for Himal Pari showing Front, Stalls, Club and Balcony sections', focus: '50% 0' },
     live: { label: 'Open the live site', href: 'https://aasan.vercel.app/' },
     source: 'https://github.com/surajshah20/aasan',
     problem: 'When you book a seat at a stadium or cinema, you usually can’t tell what you’ll see from it. Aasan shows the real view from every seat in a 3D model of the venue, and it has to run smoothly on the mid-range phones most people in Nepal use.',
